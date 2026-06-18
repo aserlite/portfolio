@@ -1,3 +1,25 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Rajdhani:wght@500;600;700;800&display=swap');
+
+:global(.theme-highway) {
+  font-family: 'Outfit', sans-serif;
+}
+
+:global(.theme-highway h1),
+:global(.theme-highway h2),
+:global(.theme-highway h3),
+:global(.theme-highway h4),
+:global(.theme-highway .home-title),
+:global(.theme-highway .me-title),
+:global(.theme-highway .contact-title),
+:global(.theme-highway .project-detail-title),
+:global(.theme-highway .titleAccent),
+:global(.theme-highway .heading),
+:global(.theme-highway .headingAccent) {
+  font-family: 'Rajdhani', sans-serif !important;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
 .highwayForceBundle {
   --portrait-radius: 4px;
   --portrait-overlay-bg: linear-gradient(135deg, rgba(255, 60, 0, 0.4), rgba(20, 20, 30, 0.8));
