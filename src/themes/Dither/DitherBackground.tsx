@@ -95,7 +95,7 @@ export default function DitherBackground({ isDiscreet = false }: { isDiscreet?: 
       {/* Filtre SVG du portrait Home — monté uniquement quand le thème Dither est actif */}
       <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
         <defs>
-          <filter id="dither-portrait" color-interpolation-filters="sRGB">
+          <filter id="dither-portrait" colorInterpolationFilters="sRGB">
             <feTurbulence
               type="fractalNoise"
               baseFrequency="0.9"
