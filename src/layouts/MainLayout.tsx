@@ -7,6 +7,7 @@ import AsciiBackground from '../themes/ascii/AsciiBackground';
 import LidarBackground from '../themes/lidar/LidarBackground';
 import HighwayBackground from '../themes/highway/HighwayBackground';
 import KineticBackground from '../themes/Kinetic/KineticBackground';
+import DitherBackground from '../themes/Dither/DitherBackground';
 
 export default function MainLayout() {
   const { theme } = useTheme();
@@ -25,6 +26,7 @@ export default function MainLayout() {
       {theme === 'lidar' && <LidarBackground />}
       {theme === 'highway' && <HighwayBackground />}
       {theme === 'kinetic' && <KineticBackground />}
+      {theme === 'dither' && <DitherBackground isDiscreet={isDiscreet} />}
       <Navigation />
       <main className="main-content">
         <Outlet />
