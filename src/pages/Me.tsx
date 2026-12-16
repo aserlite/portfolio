@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useMousePosition } from '../hooks/useMousePosition';
 import { getImageUrl } from '../utils/assetUtils';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -8,35 +9,35 @@ import styles from '../styles/pages/Me.module.css';
 
 interface Passion {
   id: number;
-  label: string;
+  labelKey: 'me.passions.music' | 'me.passions.dev' | 'me.passions.cars' | 'me.passions.handball';
   image: string;
 }
 
 const PASSIONS: Passion[] = [
-  { id: 1, label: 'Musique / DJ', image: '/images/dj.jpg' },
-  { id: 2, label: 'Développement', image: '/images/web.png' },
-  { id: 3, label: 'Voitures', image: '/images/car.jpg' },
-  { id: 4, label: 'Handball', image: '/images/hand.png' },
+  { id: 1, labelKey: 'me.passions.music', image: '/images/dj.jpg' },
+  { id: 2, labelKey: 'me.passions.dev', image: '/images/web.png' },
+  { id: 3, labelKey: 'me.passions.cars', image: '/images/car.jpg' },
+  { id: 4, labelKey: 'me.passions.handball', image: '/images/hand.png' },
 ];
 
 export default function Me() {
+  const { t } = useTranslation();
   const [hoveredPassion, setHoveredPassion] = useState<Passion | null>(null);
   const [randomRotation, setRandomRotation] = useState<number>(0);
   const { x, y } = useMousePosition();
 
   usePageMeta({
-    title: 'Moi',
-    description:
-      'Arthur Cuvillon — Développeur créatif, DJ, photographe et passionné de cinéma. En cursus ingénieur IMAC à ESIEE Paris.',
+    title: t('me.metaTitle'),
+    description: t('me.metaDescription'),
   });
 
   return (
     <section id="moi" className={styles.section}>
       <div className={styles.inner}>
-        <h1 className={styles.heading}>Moi ?</h1>
+        <h1 className={styles.heading}>{t('me.heading')}</h1>
 
         <p className={styles.intro}>
-          J'aime bien plein de trucs et peut etre que ca t'aidera a comprendre un peu qui je suis
+          {t('me.intro')}
         </p>
 
         <div className={styles.passions}>
@@ -52,17 +53,17 @@ export default function Me() {
               onMouseLeave={() => setHoveredPassion(null)}
               style={{ animationDelay: `${i * 0.08}s` }}
             >
-              <span className={styles.label}>{passion.label}</span>
+              <span className={styles.label}>{t(passion.labelKey)}</span>
             </div>
           ))}
         </div>
 
         <p className={styles.outro}>
-          J'en ai pas dit assez ? Pas de problème,{' '}
+          {t('me.outroBefore')}{' '}
           <Link to="/contact" className={styles.outroLink}>
-            viens m'en parler directement
+            {t('me.outroLink')}
           </Link>
-          .
+          {t('me.outroAfter')}
         </p>
 
         <ExperienceList />
@@ -76,7 +77,7 @@ export default function Me() {
         {hoveredPassion && (
           <img
             src={getImageUrl(hoveredPassion.image)}
-            alt={hoveredPassion.label}
+            alt={t(hoveredPassion.labelKey)}
             className={styles.floatingImage}
           />
         )}
@@ -84,4 +85,3 @@ export default function Me() {
     </section>
   );
 }
-

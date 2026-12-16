@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import TypingText from '../components/TypingText';
 import { Link } from 'react-router-dom';
 import { getImageUrl } from '../utils/assetUtils';
@@ -5,10 +6,11 @@ import { usePageMeta } from '../hooks/usePageMeta';
 import styles from '../styles/pages/Home.module.css';
 
 export default function Home() {
+  const { t } = useTranslation();
+
   usePageMeta({
-    title: 'Arthur Cuvillon — Portfolio',
-    description:
-      "Développeur créatif, ingénieur IMAC ESIEE Paris. Projets web, mobile, WebGL, court-métrages et communication.",
+    title: t('home.metaTitle'),
+    description: t('home.metaDescription'),
   });
 
   return (
@@ -35,10 +37,10 @@ export default function Home() {
 
           <div className={styles.cta}>
             <Link to="/projects" className={`${styles.btn} ${styles.btnPrimary}`}>
-              Voir mes projets
+              {t('home.ctaProjects')}
             </Link>
             <Link to="/contact" className={`${styles.btn} ${styles.btnGhost}`}>
-              Me contacter
+              {t('home.ctaContact')}
             </Link>
           </div>
         </div>

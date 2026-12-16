@@ -1,0 +1,82 @@
+{
+  "1": {
+    "category": "Experience",
+    "title": "Somfy",
+    "description": "Middle school internship (9th grade) at the Somfy group, world leader in automation for openings and closures. First taste of the corporate world and home automation systems."
+  },
+  "2": {
+    "category": "Experience",
+    "title": "Sopra Steria",
+    "description": "10th-grade internship at Sopra Steria, a European leader in digital transformation. Immersion in a large-scale IT consulting environment."
+  },
+  "3": {
+    "category": "Degree",
+    "title": "Bac S — Sciences de l'Ingénieur",
+    "description": "French science baccalauréat with an Engineering Sciences focus, specializing in Computer Science and Digital Sciences (ISN). Foundations in algorithms, programming and physical systems."
+  },
+  "4": {
+    "category": "Degree",
+    "title": "IG2I — Centrale Lille",
+    "description": "First year at IG2I engineering school (affiliated with Centrale Lille), before switching to the creative MMI program."
+  },
+  "5": {
+    "category": "Degree",
+    "title": "BUT MMI — Spé Web",
+    "description": "University Bachelor of Technology in Multimedia and Internet Professions at the IUT de Lens, specializing in Web Development. Covering front/back development, UX/UI, communication and audiovisual production."
+  },
+  "6": {
+    "category": "Experience",
+    "title": "Amphibee",
+    "description": "Backend developer internship at the Amphibee web agency. Built Laravel apps, handled databases and API integrations."
+  },
+  "7": {
+    "category": "Experience",
+    "title": "Amphibee — Apprenticeship",
+    "description": "Backend developer apprenticeship at Amphibee alongside my 3rd year of BUT MMI. Shipped full features in Laravel, managed client projects and worked in an agile team."
+  },
+  "8": {
+    "category": "Degree",
+    "title": "Engineering degree — IMAC, ESIEE Paris",
+    "description": "IMAC engineering program (Image, Multimedia, Audiovisual, Communication) at ESIEE Paris. Training at the crossroads of computer engineering, image processing, real-time 3D and creative communication."
+  },
+  "9": {
+    "category": "Extracurricular",
+    "title": "Creative Engineers Group (GIC)",
+    "description": "Vice-president of the GIC at ESIEE Paris. Organizing events, animating the IMAC community and coordinating cross-class creative projects."
+  },
+  "10": {
+    "category": "Extracurricular",
+    "title": "DJ Club — La Sono ESIEE",
+    "description": "Communication lead for the ESIEE Paris DJ club. Built the club's visual identity, ran its social media, organized parties and produced photo/video content."
+  },
+  "11": {
+    "category": "Extracurricular",
+    "title": "Sports Office (BDS)",
+    "description": "Communication team of the ESIEE Paris sports office. Created visuals, promoted sports events and pushed activities on social media."
+  },
+  "12": {
+    "category": "Extracurricular",
+    "title": "Student Union — Mystik (BDE)",
+    "description": "Member of the ESIEE Paris student union Mystik. Contributed to the communication team (visuals, social media) and the events team (party organization and logistics)."
+  },
+  "13": {
+    "category": "Experience",
+    "title": "ISPGAYA",
+    "description": "3-month internship with the communications team at ISPGAYA (Portugal). Institutional communication, visual content creation and web development."
+  },
+  "14": {
+    "category": "Extracurricular",
+    "title": "Student Union — Azur (BDE)",
+    "description": "Member of the ESIEE Paris student union Azur, events team. Helped organize and run student life events."
+  },
+  "15": {
+    "category": "Extracurricular",
+    "title": "DJ Club — La Sono ESIEE",
+    "description": "President of the La Sono DJ club at ESIEE Paris. Led the board, grew the club, programmed the parties and represented it to the school."
+  },
+  "50": {
+    "category": "Degree",
+    "title": "Erasmus — ISPGAYA, Portugal",
+    "description": "Erasmus semester at ISPGAYA (Porto, Portugal). International projects, classes in English, cultural immersion and a global outlook on tech."
+  }
+}

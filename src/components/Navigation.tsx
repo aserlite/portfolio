@@ -1,20 +1,18 @@
 import { useState, useEffect } from 'react';
 import { NavLink, Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useTheme } from '../contexts/ThemeContext';
+import LanguageSwitcher from './LanguageSwitcher';
 import styles from '../styles/components/Navigation.module.css';
 
-interface NavItem {
-  label: string;
-  to: string;
-}
-
-const NAV_ITEMS: NavItem[] = [
-  { label: 'Projets', to: '/projects' },
-  { label: 'Moi', to: '/me' },
-  { label: 'Contact', to: '/contact' },
-];
+const NAV_ITEMS = [
+  { labelKey: 'nav.projects', to: '/projects' },
+  { labelKey: 'nav.me', to: '/me' },
+  { labelKey: 'nav.contact', to: '/contact' },
+] as const;
 
 export default function Navigation() {
+  const { t } = useTranslation();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
@@ -43,15 +41,16 @@ export default function Navigation() {
           <div className={styles.links}>
             {NAV_ITEMS.map((item) => (
               <NavLink
-                key={item.label}
+                key={item.labelKey}
                 to={item.to}
                 className={({ isActive }) =>
                   `${styles.link}${isActive ? ` ${styles.linkActive}` : ''}`
                 }
               >
-                {item.label}
+                {t(item.labelKey)}
               </NavLink>
             ))}
+            <LanguageSwitcher />
             <button onClick={toggleTheme} className={styles.themeBtn}>
               {theme.charAt(0).toUpperCase() + theme.slice(1)}
             </button>
@@ -60,7 +59,7 @@ export default function Navigation() {
           <button
             className={`${styles.hamburger}${isMobileOpen ? ` ${styles.hamburgerOpen}` : ''}`}
             onClick={() => setIsMobileOpen((v) => !v)}
-            aria-label="Ouvrir/fermer le menu"
+            aria-label={t('nav.menuToggle')}
             aria-expanded={isMobileOpen}
           >
             <span />
@@ -77,21 +76,22 @@ export default function Navigation() {
         <div className={styles.mobileLinks}>
           {NAV_ITEMS.map((item, i) => (
             <NavLink
-              key={item.label}
+              key={item.labelKey}
               to={item.to}
               className={styles.mobileLink}
               onClick={() => setIsMobileOpen(false)}
               style={{ animationDelay: `${i * 0.08}s` }}
             >
-              {item.label}
+              {t(item.labelKey)}
             </NavLink>
           ))}
+          <LanguageSwitcher />
           <button
             onClick={toggleTheme}
             className={styles.themeBtnMobile}
             style={{ animationDelay: `${NAV_ITEMS.length * 0.08}s` }}
           >
-            Thème: {theme.charAt(0).toUpperCase() + theme.slice(1)}
+            {t('nav.theme')}: {theme.charAt(0).toUpperCase() + theme.slice(1)}
           </button>
         </div>
       </div>

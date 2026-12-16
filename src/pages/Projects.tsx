@@ -1,6 +1,8 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { projectService } from '../services/projectService';
+import { useTranslation } from 'react-i18next';
+import i18n from '../services/i18n';
+import { getProjects } from '../services/projectService';
 import { getImageUrl } from '../utils/assetUtils';
 import type { Project } from '../types/Project';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -20,6 +22,7 @@ interface RowProps {
 }
 
 function ProjectRow({ project, index }: RowProps) {
+  const { t } = useTranslation();
   const isReversed = index % 2 !== 0;
   const CHARACTER_LIMIT = 150;
   const shouldTruncate = project.description.length > CHARACTER_LIMIT;
@@ -58,7 +61,7 @@ function ProjectRow({ project, index }: RowProps) {
           {displayText}
           {shouldTruncate && (
             <Link to={`/project/${project.id}`} className={styles.seeMoreBtn}>
-              ... Voir plus
+              {t('projects.seeMore')}
             </Link>
           )}
         </p>
@@ -71,7 +74,7 @@ function ProjectRow({ project, index }: RowProps) {
               rel="noopener noreferrer"
               className={`${styles.rowLink} ${styles.rowLinkPrimary}`}
             >
-              Voir le projet →
+              {t('projects.viewProject')}
             </a>
           )}
           {project.links.github && (
@@ -85,7 +88,7 @@ function ProjectRow({ project, index }: RowProps) {
             </a>
           )}
           <Link to={`/project/${project.id}`} className={styles.rowLink}>
-            Détail →
+            {t('projects.detail')}
           </Link>
         </div>
       </div>
@@ -94,18 +97,22 @@ function ProjectRow({ project, index }: RowProps) {
 }
 
 export default function Projects() {
-  const allProjects = projectService.getAllProjects();
+  const { t } = useTranslation();
+  const lang = i18n.language;
+  const allProjects = useMemo(() => getProjects(lang), [lang]);
 
   usePageMeta({
-    title: 'Projets',
-    description:
-      'Découvrez les projets web, mobile, vidéo et communication réalisés par Arthur Cuvillon.',
+    title: t('projects.metaTitle'),
+    description: t('projects.metaDescription'),
   });
 
-  const categories = ['Tous', ...Array.from(new Set(allProjects.flatMap((p) => p.tags)))];
+  const categories = useMemo(
+    () => [t('projects.filterAll'), ...Array.from(new Set(allProjects.flatMap((p) => p.tags)))],
+    [allProjects, t],
+  );
 
   const [activeFilter, setActiveFilter] = useState<string>(() => {
-    return sessionStorage.getItem('projects-filter') ?? 'Tous';
+    return sessionStorage.getItem('projects-filter') ?? t('projects.filterAll');
   });
 
   const handleFilter = (cat: string) => {
@@ -114,7 +121,7 @@ export default function Projects() {
   };
 
   const filtered =
-    activeFilter === 'Tous'
+    activeFilter === t('projects.filterAll') || !categories.includes(activeFilter)
       ? allProjects
       : allProjects.filter((p) => p.tags.includes(activeFilter));
 
@@ -122,12 +129,12 @@ export default function Projects() {
     <section id="projets" className={styles.section}>
       <div className={styles.inner}>
         <h1 className={styles.heading}>
-          Projets
+          {t('projects.heading')}
           <br />
-          <span className={styles.headingAccent}>Sélectionnés</span>
+          <span className={styles.headingAccent}>{t('projects.headingAccent')}</span>
         </h1>
 
-        <div className={styles.filters} role="group" aria-label="Filtrer les projets">
+        <div className={styles.filters} role="group" aria-label={t('projects.filterAll')}>
           {categories.map((cat) => (
             <button
               key={cat}
@@ -151,4 +158,3 @@ export default function Projects() {
     </section>
   );
 }
-

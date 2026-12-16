@@ -1,0 +1,106 @@
+{
+  "1": {
+    "title": "Kubb",
+    "description": "A presentation of the Kubb game, written and directed as a duo with a friend from my class"
+  },
+  "2": {
+    "title": "Artips",
+    "description": "A video made for an art culture class, meant to briefly and originally present a chosen artwork"
+  },
+  "3": {
+    "title": "Babylon market",
+    "description": "Babylon Market is an urban planning concept where all essential services are within a 15-minute walk, bike ride or public transport trip.\nThis project was done during an Erasmus international project with students from Lens (France), Porto (Portugal), Łódź (Poland) and Dundalk (Ireland)\n\nMockup made with Adobe XD."
+  },
+  "4": {
+    "title": "Floating summer",
+    "description": "Built the showcase website for a fictional festival that my team and I came up with, from concept to visuals. Website made with WordPress"
+  },
+  "5": {
+    "title": "Terre éclat mockup",
+    "description": "Designed a mockup for a fictional ceramics brand as part of a UX/UI class.\nThis mockup was made in Figma."
+  },
+  "6": {
+    "title": "Photo gallery",
+    "description": "Photos I've taken over the years — they show places and passions that mean a lot to me, all shot on my camera (Canon 1100D)."
+  },
+  "7": {
+    "title": "Events website",
+    "description": "Built a full event management website with admin pages, role management, email reminders 2 days before events and user info management.\nSite built with Laravel, Tailwind, Vue, Jetstream and Filament."
+  },
+  "8": {
+    "title": "Anomaly",
+    "description": "Anomaly is an innovative exhibition of AI-generated art, featuring artistic anachronisms that blend five historical movements with contemporary elements. This site is built with Laravel and the Vite compiler."
+  },
+  "9": {
+    "title": "Qwik JS tutorial",
+    "description": "A full course I gave to 3rd-year MMI WEB students to introduce them to the Qwik meta-framework by building a periodic table.\nSlides were made in Figma and the site with Qwik and Tailwind."
+  },
+  "10": {
+    "title": "La nuit mmi",
+    "description": "La Nuit MMI is an event meant to bring all MMI students together at the IUT, alumni and teachers included. My group and I created it from scratch and handled everything — from the website (with a ticketing system built from A to Z) to day-of logistics, permits, funding, everything such an event involves.\nIt was a success, gathering nearly 200 people and over 100 projects submitted by guests."
+  },
+  "11": {
+    "title": "Dans l'ombre",
+    "description": "Took part in Ludoc's documentary \"Dans l'ombre\" as a tracker. The film follows a 4-year investigation to track down, locate and arrest a child sex offender. My role helped reconstruct the on-site footage."
+  },
+  "12": {
+    "title": "La banane",
+    "description": "Made a short film during my first year at IMAC — shot and edited by our group of 5, and winner of the screenplay award at the IMACannes 2025."
+  },
+  "13": {
+    "title": "Parodie c'est pas sorcier",
+    "description": "Made a parody short film during a \"48h short film\" event run by the 803Z association. This short was entirely created in 48 hours with constraints set by the organizers"
+  },
+  "14": {
+    "title": "Sono club communication",
+    "description": "Made the communication materials for the Sono club — what's shown here is only a sample of what we produced, check out our Instagram for the rest."
+  },
+  "114": {
+    "title": "Party shoot",
+    "description": "Photo booth coverage at a party, roaming mobile shots during the night, photo retouching and a recap post for a BDE election at ESIEE Paris"
+  },
+  "115": {
+    "title": "95%",
+    "description": "Short film made as part of a 2nd-year IMAC project"
+  },
+  "116": {
+    "title": "Si Loin Si Proche",
+    "description": "Official mobile app of the Si Loin Si Proche cultural festival, designed as a generic, customizable, white-label solution for any event. Built with React Native (Expo) and TypeScript, it offers an interactive schedule, a dynamic map and offline favorites."
+  },
+  "117": {
+    "title": "Cam2Con",
+    "description": "Cam2Con is a film photography project through a mobile experience. Using React Native and Expo, the app embeds real-time Skia shaders and degradation filters to recreate the imperfect texture of disposable film."
+  },
+  "118": {
+    "title": "Patoplefilm",
+    "description": "Patoplefilm is an online trading card game based on the worst movies in cinema history. Open boosters to get unique cards, ranked by their terribleness score via the TMDB API. This interactive, reactive app is built with Vue 3, Pinia, TypeScript and Tailwind CSS."
+  },
+  "119": {
+    "title": "Chess",
+    "description": "A 3D chess game built in C++20 using OpenGL for rendering and ImGui for the UI. The project includes full game rules and an AI opponent for interactive solo games."
+  },
+  "120": {
+    "title": "Boiler Room communication",
+    "description": "Created the communication and organized a Boiler Room-style party for my club La Sono ESIEE."
+  },
+  "121": {
+    "title": "MoteurVroum",
+    "description": "MoteurVroum is an ultra-lightweight 2D simulation engine in Vanilla JS and HTML5 Canvas, optimized for infinite grids.\n\nHere are the 11 simulations included in the repo:\n\nSandSimulation: Interactive particle physics (sand, water, lava, fire, explosions).\nCyberCircuit: Electron flow and logic gate simulator (Wireworld).\nNanoWar: High-performance territory warfare between nanobot colonies.\nMapGenerator: Procedural terrain biome generation using Perlin noise.\nGameOfLife: John Conway's classic cellular automaton.\nDoom: Retro real-time 3D raycasting engine with first-person movement.\nVoxel: 3D voxel landscape rendering with elevation and free-fly camera.\nWebcam: Real-time video processing with creative filters (Gameboy, Glitch, Neon).\nAudio: Audio spectrum visualizer generating kinetic flows from the microphone.\nMazeSolver: Automatic maze generation and solving via cellular automaton propagation.\nTextureMaze: Textured maze solved step-by-step visually using a BFS algorithm."
+  },
+  "122": {
+    "title": "Armvr",
+    "description": "Armvr is an interactive DJ set player and visualizer designed for an immersive, synchronized music experience. Built with React, Vite and Wavesurfer.js, the app offers six HTML5 Canvas visualization modes reacting in real time to audio frequencies. It also features dynamic color palette extraction from album covers and interactive tracklist management."
+  },
+  "123": {
+    "title": "CivDot5",
+    "description": "A civilization simulator with procedural generation, territorial expansion and war dynamics. Built with React, Zustand and the Canvas API for performant graphics."
+  },
+  "124": {
+    "title": "Rekordbox Cue Automator",
+    "description": "A local Rekordbox library manager that automates Cue point creation through audio energy analysis, and includes a track downloader plus genre analysis via an AI model based on the spectrograms of the tracks stored in the Rekordbox library. The solution is built around a robust Python backend (FastAPI, Librosa) and a reactive React + TypeScript frontend."
+  },
+  "126": {
+    "title": "Armvr - Hardcore Multicam Set",
+    "description": "Full capture and post-production of a 34-minute hardcore/gabber DJ set: multicam edit synced to the music, dark grading with a custom LUT, vignetting and punch-ins to guide the eye. Released on YouTube, SoundCloud and Mixcloud, where the set charted top 5 in Gabber and Early Hardcore."
+  }
+}

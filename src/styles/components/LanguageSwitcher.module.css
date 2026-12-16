@@ -1,0 +1,29 @@
+.switcher {
+  display: flex;
+  border: 1px solid rgba(240, 240, 240, 0.2);
+}
+
+.btn {
+  background: none;
+  border: none;
+  color: rgba(240, 240, 240, 0.45);
+  padding: 0.3rem 0.55rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.btn + .btn {
+  border-left: 1px solid rgba(240, 240, 240, 0.2);
+}
+
+.btn:hover {
+  color: #f0f0f0;
+}
+
+.btnActive {
+  color: #f0f0f0;
+  background: rgba(240, 240, 240, 0.12);
+}

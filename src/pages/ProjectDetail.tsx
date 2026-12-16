@@ -1,7 +1,9 @@
 import { useParams, Link } from 'react-router-dom';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { createPortal } from 'react-dom';
-import { projectService } from '../services/projectService';
+import { useTranslation } from 'react-i18next';
+import i18n from '../services/i18n';
+import { getProjectById } from '../services/projectService';
 import { getImageUrl } from '../utils/assetUtils';
 import { usePageMeta } from '../hooks/usePageMeta';
 import ProjectDetailHeader from '../components/Project/ProjectDetailHeader';
@@ -11,16 +13,21 @@ import ProjectDetailGallery from '../components/Project/ProjectDetailGallery';
 import styles from '../styles/pages/ProjectDetail.module.css';
 
 export default function ProjectDetail() {
+  const { t } = useTranslation();
   const { id } = useParams<{ id: string }>();
   const [activeImage, setActiveImage] = useState<string | null>(null);
-  
-  const project = id ? projectService.getProjectById(id) : undefined;
+
+  const lang = i18n.language;
+  const project = useMemo(
+    () => (id ? getProjectById(id, lang) : undefined),
+    [id, lang],
+  );
 
   usePageMeta({
-    title: project ? project.title : 'Projet',
+    title: project ? project.title : t('projectDetail.metaFallbackTitle'),
     description: project
       ? project.description.slice(0, 160)
-      : 'Détail du projet.',
+      : t('projectDetail.metaFallbackDescription'),
   });
 
   useEffect(() => {
@@ -53,45 +60,45 @@ export default function ProjectDetail() {
   if (!project) {
     return (
       <div className="error-container">
-        <h1>Projet non trouvé</h1>
-        <p>Le projet avec l'identifiant "{id}" n'existe pas.</p>
-        <Link to="/projects" className={styles.backLink}>&larr; Retour aux projets</Link>
+        <h1>{t('projectDetail.notFoundTitle')}</h1>
+        <p>{t('projectDetail.notFoundMessage', { id })}</p>
+        <Link to="/projects" className={styles.backLink}>{t('projectDetail.back')}</Link>
       </div>
     );
   }
 
   return (
     <article className={styles.section}>
-      <Link to="/projects" className={styles.backLink}>&larr; Retour aux projets</Link>
-      
+      <Link to="/projects" className={styles.backLink}>{t('projectDetail.back')}</Link>
+
       <ProjectDetailHeader project={project} />
-      <ProjectDetailCover 
-        project={project} 
-        onClick={() => setActiveImage(getImageUrl(project.coverImage))} 
+      <ProjectDetailCover
+        project={project}
+        onClick={() => setActiveImage(getImageUrl(project.coverImage))}
       />
       <ProjectDetailContent project={project} />
-      <ProjectDetailGallery 
-        project={project} 
-        onImageClick={(url) => setActiveImage(url)} 
+      <ProjectDetailGallery
+        project={project}
+        onImageClick={(url) => setActiveImage(url)}
       />
-      
+
       {activeImage && createPortal(
-        <div 
-          className={styles.modalOverlay} 
+        <div
+          className={styles.modalOverlay}
           onClick={() => setActiveImage(null)}
           role="dialog"
           aria-modal="true"
         >
           <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
-            <img 
-              src={activeImage} 
-              alt="Zoom" 
-              className={styles.modalImage} 
+            <img
+              src={activeImage}
+              alt={t('projectDetail.zoomAlt')}
+              className={styles.modalImage}
             />
-            <button 
-              className={styles.modalClose} 
+            <button
+              className={styles.modalClose}
               onClick={() => setActiveImage(null)}
-              aria-label="Fermer"
+              aria-label={t('projectDetail.closeModal')}
             >
               &times;
             </button>

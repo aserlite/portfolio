@@ -1,0 +1,71 @@
+{
+  "nav": {
+    "projects": "Projects",
+    "me": "Me",
+    "contact": "Contact",
+    "menuToggle": "Open/close menu",
+    "theme": "Theme"
+  },
+  "languageSwitcher": {
+    "label": "Choose language"
+  },
+  "home": {
+    "typedWords": ["Web Dev", "Photo", "DJ"],
+    "ctaProjects": "See my projects",
+    "ctaContact": "Get in touch",
+    "metaTitle": "Arthur Cuvillon — Portfolio",
+    "metaDescription": "Creative developer, IMAC engineer at ESIEE Paris. Web, mobile and WebGL projects, short films and communication."
+  },
+  "projects": {
+    "heading": "Selected",
+    "headingAccent": "Projects",
+    "filterAll": "All",
+    "seeMore": "... Read more",
+    "viewProject": "View project →",
+    "detail": "Details →",
+    "metaTitle": "Projects",
+    "metaDescription": "Check out the web, mobile, video and communication projects made by Arthur Cuvillon."
+  },
+  "projectDetail": {
+    "back": "← Back to projects",
+    "notFoundTitle": "Project not found",
+    "notFoundMessage": "The project with id \"{{id}}\" doesn't exist.",
+    "sourceCode": "Source code (GitHub)",
+    "live": "Visit project",
+    "gallery": "Gallery",
+    "zoomAlt": "Zoom",
+    "closeModal": "Close",
+    "metaFallbackTitle": "Project",
+    "metaFallbackDescription": "Project details."
+  },
+  "me": {
+    "heading": "Me?",
+    "intro": "I'm into a whole bunch of stuff, and maybe it'll help you figure out who I am",
+    "passions": {
+      "music": "Music / DJ",
+      "dev": "Coding",
+      "cars": "Cars",
+      "handball": "Handball"
+    },
+    "outroBefore": "Not enough? No worries, ",
+    "outroLink": "hit me up directly",
+    "outroAfter": ".",
+    "metaTitle": "Me",
+    "metaDescription": "Arthur Cuvillon — Creative developer, DJ, photographer and film lover. IMAC engineering student at ESIEE Paris."
+  },
+  "contact": {
+    "intro": "If you're reading this, you're damn cute — so send a message",
+    "socialAria": "Open {{label}} in a new tab",
+    "footerCopyright": "© {{year}} Arthur Cuvillon",
+    "footerTagline": "Made with passion",
+    "metaTitle": "Contact",
+    "metaDescription": "Get in touch with Arthur Cuvillon by email, or find him on GitHub, LinkedIn and Instagram."
+  },
+  "notFound": {
+    "title": "404",
+    "subtitle": "Nothing here",
+    "description": "Too bad, but there's still plenty to see.",
+    "cta": "Back home",
+    "metaTitle": "404 — Page not found"
+  }
+}

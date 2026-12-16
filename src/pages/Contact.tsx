@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { usePageMeta } from '../hooks/usePageMeta';
 import styles from '../styles/pages/Contact.module.css';
 
@@ -10,17 +11,18 @@ const SOCIAL_LINKS = [
 ];
 
 export default function Contact() {
+  const { t } = useTranslation();
+
   usePageMeta({
-    title: 'Contact',
-    description:
-      'Contactez Arthur Cuvillon par email ou retrouvez-le sur GitHub, LinkedIn et Instagram.',
+    title: t('contact.metaTitle'),
+    description: t('contact.metaDescription'),
   });
 
   return (
     <section id="contact" className={styles.section}>
       <div className={styles.inner}>
         <div className={styles.main}>
-          <p className={styles.intro}>Si tu lis ca c'est que t'es vachement beau alors envoie un message</p>
+          <p className={styles.intro}>{t('contact.intro')}</p>
 
           <a href={`mailto:${EMAIL}`} className={styles.email}>
             {EMAIL}
@@ -34,6 +36,7 @@ export default function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.socialLink}
+                aria-label={t('contact.socialAria', { label: link.label })}
               >
                 {link.label}
               </a>
@@ -42,11 +45,10 @@ export default function Contact() {
         </div>
 
         <footer className={styles.footer}>
-          <span>© {new Date().getFullYear()} Arthur Cuvillon</span>
-          <span>Conçu avec passion</span>
+          <span>{t('contact.footerCopyright', { year: new Date().getFullYear() })}</span>
+          <span>{t('contact.footerTagline')}</span>
         </footer>
       </div>
     </section>
   );
 }
-
