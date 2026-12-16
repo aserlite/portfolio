@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import styles from './Kinetic.module.css';
 
-const FALLBACK_WORDS = ['ASERLITE', 'HARDCORE', 'WEBGL', 'PHOTO'];
+const FALLBACK_WORDS = ['ARTHUR', 'TECHNO', 'DEV WEB', 'DESIGN'];
 
 const LAYERS = ['layer1', 'layer2', 'layer3'] as const;
 
