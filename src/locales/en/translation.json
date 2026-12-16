@@ -9,6 +9,9 @@
   "languageSwitcher": {
     "label": "Choose language"
   },
+  "themes": {
+    "kineticWords": ["ASERLITE", "HARDCORE", "WEBGL", "PHOTO"]
+  },
   "home": {
     "typedWords": ["Web Dev", "Photo", "DJ"],
     "ctaProjects": "See my projects",

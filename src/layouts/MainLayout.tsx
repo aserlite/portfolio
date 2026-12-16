@@ -6,6 +6,7 @@ import BlueprintBackground from '../themes/blueprint/BlueprintBackground';
 import AsciiBackground from '../themes/ascii/AsciiBackground';
 import LidarBackground from '../themes/lidar/LidarBackground';
 import HighwayBackground from '../themes/highway/HighwayBackground';
+import KineticBackground from '../themes/Kinetic/KineticBackground';
 
 export default function MainLayout() {
   const { theme } = useTheme();
@@ -23,6 +24,7 @@ export default function MainLayout() {
       {theme === 'ascii' && <AsciiBackground isDiscreet={isDiscreet} />}
       {theme === 'lidar' && <LidarBackground />}
       {theme === 'highway' && <HighwayBackground />}
+      {theme === 'kinetic' && <KineticBackground />}
       <Navigation />
       <main className="main-content">
         <Outlet />
