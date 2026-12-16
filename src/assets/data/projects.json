@@ -286,5 +286,16 @@
       "/images/projects/rekordbox2.webp",
       "/images/projects/rekordbox3.webp"
     ]
+  },
+  {
+    "id": "126",
+    "title": "Armvr - Set Hardcore Multicam",
+    "description": "Capture et post-production complète d'un set DJ hardcore/gabber de 34 minutes : montage multicam synchronisé avec la musique, étalonnage sombre avec LUT personnalisée, vignettage et punch-ins pour diriger le regard. Diffusé sur YouTube, SoundCloud et Mixcloud, où le set s'est classé top 5 des charts Gabber et Early Hardcore.",
+    "tags": ["Vidéo", "Musique"],
+    "coverImage": "/images/projects/set_boiler.png",
+    "links": {
+      "live": "https://www.youtube.com/watch?v=dA3vjMPTC68"
+    },
+    "gallery": []
   }
 ]
