@@ -1,7 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
 
-export const THEMES = ['fluid', 'blueprint', 'ascii', 'minimal', 'highway', 'lidar', 'kinetic', 'dither'] as const;
+export const THEMES = ['dither', 'fluid', 'blueprint', 'ascii', 'minimal', 'highway', 'lidar', 'kinetic'] as const;
 export type Theme = (typeof THEMES)[number];
 
 interface ThemeContextType {
@@ -22,7 +22,7 @@ const THEME_FONTS: Partial<Record<Theme, string[]>> = {
     'https://fonts.googleapis.com/css2?family=VT323&display=swap',
   ],
   dither: [
-    'https://fonts.googleapis.com/css2?family=Handjet:wght,ELGR,ELSH@100..900,1..2,0..16&display=swap',
+    'https://fonts.googleapis.com/css2?family=Handjet:wght,ELSH@100..900,2&display=swap',
   ],
 };
 

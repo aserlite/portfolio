@@ -49,7 +49,11 @@ div.theme-dither h4 {
   letter-spacing: 0.02em;
 }
 
-/* Portrait de la Home : grain + postérisation 5 niveaux (filtre SVG du thème) */
 .theme-dither section#accueil img {
+  filter: url(#dither-portrait) grayscale(1) contrast(1.05) sepia(0.6) hue-rotate(190deg) saturate(2.2) brightness(0.95);
+  transition: filter 0.5s ease;
+}
+
+.theme-dither section#accueil img:hover {
   filter: url(#dither-portrait) grayscale(1) contrast(1.05);
 }
