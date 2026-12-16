@@ -34,3 +34,28 @@
   --btn-ghost-hover-shadow: none;
   --btn-ghost-hover-transform: none;
 }
+
+/* Titres en Handjet (glyphes carrés ELSH 0, echo du tramage Bayer) — titres seuls */
+.theme-dither h1,
+.theme-dither h2,
+.theme-dither h3,
+.theme-dither h4,
+.theme-dither .title,
+.theme-dither .titleAccent,
+.theme-dither .heading,
+.theme-dither .headingAccent,
+.theme-dither .rowTitle,
+.theme-dither .galleryTitle,
+.theme-dither .itemTitle,
+.theme-dither .yearTitle {
+  font-family: 'Handjet', 'Courier New', monospace;
+  font-weight: 800;
+  font-variation-settings: 'ELGR' 1, 'ELSH' 0;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Portrait de la Home : grain + postérisation 5 niveaux (filtre SVG du thème) */
+.theme-dither section#accueil img {
+  filter: url(#dither-portrait) grayscale(1) contrast(1.05);
+}

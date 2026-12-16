@@ -91,8 +91,41 @@ export default function DitherBackground({ isDiscreet = false }: { isDiscreet?: 
   const frameloop = staticFrame || !running ? 'never' : 'always';
 
   return (
-    <div
-      style={{
+    <>
+      {/* Filtre SVG du portrait Home — monté uniquement quand le thème Dither est actif */}
+      <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
+        <defs>
+          <filter id="dither-portrait" color-interpolation-filters="sRGB">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.9"
+              numOctaves="2"
+              seed="7"
+              result="noise"
+            />
+            {/* k2 sur l'image (dominante), k3 sur le bruit — entrées inversées */}
+            <feComposite
+              in="SourceGraphic"
+              in2="noise"
+              operator="arithmetic"
+              k1="0"
+              k2="0.85"
+              k3="0.3"
+              k4="0"
+              result="mixed"
+            />
+            <feComponentTransfer in="mixed">
+              <feFuncR type="discrete" tableValues="0 .25 .5 .75 1" />
+              <feFuncG type="discrete" tableValues="0 .25 .5 .75 1" />
+              <feFuncB type="discrete" tableValues="0 .25 .5 .75 1" />
+              {/* le bruit feTurbulence pollue l'alpha : on la fige à 1 (opaque) */}
+              <feFuncA type="discrete" tableValues="1" />
+            </feComponentTransfer>
+          </filter>
+        </defs>
+      </svg>
+      <div
+        style={{
         position: 'fixed',
         top: 0,
         left: 0,
@@ -107,6 +140,7 @@ export default function DitherBackground({ isDiscreet = false }: { isDiscreet?: 
       <Canvas frameloop={frameloop} dpr={[1, ditherConfig.dprMax]}>
         <DitherQuad staticFrame={staticFrame} />
       </Canvas>
-    </div>
+      </div>
+    </>
   );
 }

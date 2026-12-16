@@ -16,10 +16,15 @@ interface ThemeProviderProps {
   children: ReactNode;
 }
 
-const ASCII_FONTS = [
-  'https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap',
-  'https://fonts.googleapis.com/css2?family=VT323&display=swap',
-];
+const THEME_FONTS: Partial<Record<Theme, string[]>> = {
+  ascii: [
+    'https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap',
+    'https://fonts.googleapis.com/css2?family=VT323&display=swap',
+  ],
+  dither: [
+    'https://fonts.googleapis.com/css2?family=Handjet:wght,ELGR,ELSH@100..900,1..2,0..16&display=swap',
+  ],
+};
 
 export function ThemeProvider({ children }: ThemeProviderProps) {
   const [theme, setTheme] = useState<Theme>(() => {
@@ -36,9 +41,10 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
 
   useEffect(() => {
     const links: HTMLLinkElement[] = [];
+    const fonts = THEME_FONTS[theme];
 
-    if (theme === 'ascii') {
-      ASCII_FONTS.forEach((href) => {
+    if (fonts) {
+      fonts.forEach((href) => {
         const link = document.createElement('link');
         link.rel = 'stylesheet';
         link.href = href;
