@@ -37,7 +37,7 @@
     "back": "← Retour aux projets",
     "notFoundTitle": "Projet non trouvé",
     "notFoundMessage": "Le projet avec l'identifiant \"{{id}}\" n'existe pas.",
-    "sourceCode": "Code Source (GitHub)",
+    "sourceCode": "Code source (GitHub)",
     "live": "Vers le projet",
     "gallery": "Galerie",
     "zoomAlt": "Zoom",
@@ -47,7 +47,7 @@
   },
   "me": {
     "heading": "Moi ?",
-    "intro": "J'aime bien plein de trucs et peut etre que ca t'aidera a comprendre un peu qui je suis",
+    "intro": "J'aime bien plein de trucs et peut-être que ça t'aidera à comprendre un peu qui je suis",
     "passions": {
       "music": "Musique / DJ",
       "dev": "Développement",
@@ -61,7 +61,7 @@
     "metaDescription": "Arthur Cuvillon — Développeur créatif, DJ, photographe et passionné de cinéma. En cursus ingénieur IMAC à ESIEE Paris."
   },
   "contact": {
-    "intro": "Si tu lis ca c'est que t'es vachement beau alors envoie un message",
+    "intro": "Si tu lis ça c'est que t'es vachement beau alors envoie un message",
     "socialAria": "Voir {{label}} dans un nouvel onglet",
     "footerCopyright": "© {{year}} Arthur Cuvillon",
     "footerTagline": "Conçu avec passion",
@@ -71,7 +71,7 @@
   "notFound": {
     "title": "404",
     "subtitle": "Y'a rien ici",
-    "description": "Dommage, mais y'a encore plein de trucs a voir.",
+    "description": "Dommage, mais y'a encore plein de trucs à voir.",
     "cta": "Retour à l'accueil",
     "metaTitle": "404 — Page introuvable"
   }
