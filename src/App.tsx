@@ -9,8 +9,6 @@ import Me from './pages/Me';
 import Contact from './pages/Contact';
 import NotFound from './pages/NotFound';
 
-import './themes/classic/classic.css';
-
 function App() {
   const basename = import.meta.env.BASE_URL.replace(/\/$/, '');
 
