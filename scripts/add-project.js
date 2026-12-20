@@ -43,13 +43,13 @@ async function main() {
       .map(t => t.trim())
       .filter(Boolean);
 
-    let coverImage = await rl.question('Nom de l\'image de couverture (ex: projet.jpg) : ');
+    let coverImage = await rl.question('Nom de l\'image de couverture (ex: projet.webp) : ');
     if (coverImage) {
       if (!coverImage.startsWith('/')) {
         coverImage = `/images/projects/${coverImage}`;
       }
     } else {
-      coverImage = '/images/projects/default.jpg';
+      coverImage = '/images/projects/default.webp';
     }
 
     const github = await rl.question('Lien GitHub (optionnel) : ');

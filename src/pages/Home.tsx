@@ -22,7 +22,7 @@ export default function Home() {
           <div className={styles.portrait} aria-hidden="true">
             {/* Image hero = LCP : eager + fetchpriority high (pas de lazy) */}
             <img
-              src={getImageUrl('/images/acw.jpg')}
+              src={getImageUrl('/images/acw.webp')}
               alt="Arthur Cuvillon"
               className={styles.portraitImg}
               fetchPriority="high"

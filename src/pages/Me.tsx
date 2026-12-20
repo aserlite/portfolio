@@ -14,10 +14,10 @@ interface Passion {
 }
 
 const PASSIONS: Passion[] = [
-  { id: 1, labelKey: 'me.passions.music', image: '/images/dj.jpg' },
-  { id: 2, labelKey: 'me.passions.dev', image: '/images/web.png' },
-  { id: 3, labelKey: 'me.passions.cars', image: '/images/car.jpg' },
-  { id: 4, labelKey: 'me.passions.handball', image: '/images/hand.png' },
+  { id: 1, labelKey: 'me.passions.music', image: '/images/dj.webp' },
+  { id: 2, labelKey: 'me.passions.dev', image: '/images/web.webp' },
+  { id: 3, labelKey: 'me.passions.cars', image: '/images/car.webp' },
+  { id: 4, labelKey: 'me.passions.handball', image: '/images/hand.webp' },
 ];
 
 export default function Me() {

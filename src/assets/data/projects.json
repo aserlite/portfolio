@@ -4,7 +4,7 @@
     "title": "Kubb",
     "description": "Présentation du jeu Kubb écrite et réalisée en duo avec un ami de ma promotion",
     "tags": ["Video"],
-    "coverImage": "/images/projects/kubb.png",
+    "coverImage": "/images/projects/kubb.webp",
     "links": {
       "live": "https://www.youtube.com/watch?v=jpMHcPN58jQ"
     },
@@ -15,7 +15,7 @@
     "title": "Artips",
     "description": "Vidéo réalisée en cours de culture artistique ayant pour but de présenter brièvement de manière originale une oeuvre choisie",
     "tags": ["Video"],
-    "coverImage": "/images/projects/artips.png",
+    "coverImage": "/images/projects/artips.webp",
     "links": {
       "live": "https://youtu.be/T_ExZ1HgQJ0?si=sWEpIUBvvN8osdLu"
     },
@@ -26,7 +26,7 @@
     "title": "Babylon market",
     "description": "Babylon market est un concept d'urbanisme où tous les services essentiels sont situés à 15 minutes à pied, à vélo ou en transports en commun.\nCe projet a été fait au cours d’un projet international Erasmus avec des étudiants de Lens (France) , Porto (Portugal) , Łódź (Pologne) et Dundalk (Irlande)\n\nMaquette réalisée avec Adobe XD.",
     "tags": ["UX / UI"],
-    "coverImage": "/images/projects/babylon_market.png",
+    "coverImage": "/images/projects/babylon_market.webp",
     "links": {},
     "gallery": []
   },
@@ -35,7 +35,7 @@
     "title": "Floating summer",
     "description": "Réalisation du site vitrine d'un festival fictif que les membres de mon équipe et moi avons mis en place, du concept aux visuels. Site réalisé sous WordPress",
     "tags": ["Web"],
-    "coverImage": "/images/projects/floating_summer.png",
+    "coverImage": "/images/projects/floating_summer.webp",
     "links": {},
     "gallery": []
   },
@@ -44,7 +44,7 @@
     "title": "Maquette terre éclat",
     "description": "Réalisation d’une maquette pour une marque de céramique fictive dans le cadre d’un cours d’UX/UI.\nCette maquette a été réalisée sur Figma.",
     "tags": ["UX / UI"],
-    "coverImage": "/images/projects/terre_eclat.png",
+    "coverImage": "/images/projects/terre_eclat.webp",
     "links": {
       "live": "https://www.figma.com/design/c36wtPmugQws530G0XHfQc/Maquettage?node-id=0-1&t=78tgfbO6lD19Dv08-1"
     },
@@ -55,7 +55,7 @@
     "title": "Galerie photo",
     "description": "Photographies que j’ai pu réaliser au cours de ma vie, elles représentent des lieux ou passions qui me sont chères et ont été prises avec mon appareil photo (canon 1100D).",
     "tags": ["Photo"],
-    "coverImage": "/images/projects/gallery.png",
+    "coverImage": "/images/projects/gallery.webp",
     "links": {},
     "gallery": []
   },
@@ -64,7 +64,7 @@
     "title": "Site d’évènements",
     "description": "Réalisation d’un site de gestion complète d’événements avec pages d’administrations, gestion des rôles, emailing 2 jours avant les événements et gestion des infos utilisateurs.\nSite réalisé avec Laravel, Tailwind, vue, Jetstream et Filament.",
     "tags": ["Web"],
-    "coverImage": "/images/projects/my-events.png",
+    "coverImage": "/images/projects/my-events.webp",
     "links": {
       "github": "https://github.com/aserlite/devBack_events"
     },
@@ -75,7 +75,7 @@
     "title": "Anomaly",
     "description": "Anomaly est une exposition novatrice d'art généré par des intelligences artificielles, présentant des anachronismes artistiques fusionnant cinq mouvements historiques avec des éléments contemporains. Ce site est développé sous Laravel avec le compilateur vite.",
     "tags": ["Web"],
-    "coverImage": "/images/projects/anomaly.png",
+    "coverImage": "/images/projects/anomaly.webp",
     "links": {
       "github": "https://github.com/aserlite/marathon-web"
     },
@@ -86,7 +86,7 @@
     "title": "Tuto qwik js",
     "description": "Cours complet dispensé aux autres étudiants de MMI 3ème année spé WEB afin de leur faire découvrir le méta-framework Qwik par le biais de la conception d’un tableau periodique.\nLes supports ont été réalisés sur Figma et le site avec Qwik et Tailwind.",
     "tags": ["Web"],
-    "coverImage": "/images/projects/qwik.png",
+    "coverImage": "/images/projects/qwik.webp",
     "links": {
       "github": "https://github.com/sqmasep/univ-qwik-tutorial"
     },
@@ -97,7 +97,7 @@
     "title": "La nuit mmi",
     "description": "La Nuit MMI, c’est un événement qui a pour but de réunir tous les MMI a l’IUT, ancien et profs compris. Mon groupe et moi avons créé cet événement de toute pièce et avons géré tous les aspects de celui-ci, du site web (avec billetterie développée de A à Z) à la gestion du jour J en passant par la demande d’autorisations, le financement et tout ce qu’un tel événement implique.\nCet événement fut une réussite et a réuni près de 200 personnes ainsi que plus de 100 projets déposés par les invités.",
     "tags": ["Web"],
-    "coverImage": "/images/projects/lnm.png",
+    "coverImage": "/images/projects/lnm.webp",
     "links": {
       "github": "https://github.com/aserlite/LNM"
     },
@@ -108,7 +108,7 @@
     "title": "Dans l'ombre",
     "description": "Participation au documentaire \"Dans l'ombre\" de Ludoc en tant que pisteur. Ce film retrace une enquête de 4 ans visant à traquer, localiser et faire arrêter un pédocriminel. Mon rôle a contribué à la reconstitution des images sur place.",
     "tags": ["Video"],
-    "coverImage": "/images/projects/ludoc.png",
+    "coverImage": "/images/projects/ludoc.webp",
     "links": {
       "live": "https://www.youtube.com/watch?v=jYujNvHj6Mc"
     },
@@ -119,7 +119,7 @@
     "title": "La banane",
     "description": "Réalisation d'un court métrage dans le cadre de ma première année a l'IMAC, court métrage tourné et monté par notre groupe de 5 et gagnant du prix du scénario lors des IMACannes 2025.",
     "tags": ["Video"],
-    "coverImage": "/images/projects/banane.png",
+    "coverImage": "/images/projects/banane.webp",
     "links": {
       "live": "https://www.youtube.com/watch?v=j8tbtBRdIlA"
     },
@@ -130,7 +130,7 @@
     "title": "Parodie c'est pas sorcier",
     "description": "Réalisation d'un court métrage parodique pendant un événement \"48h du court métrage\" de l'association 803Z. Ce court métrage a été entièrement crée en 48h avec des contraintes données par l'association organisatrice",
     "tags": ["Video"],
-    "coverImage": "/images/projects/passource.png",
+    "coverImage": "/images/projects/passource.webp",
     "links": {
       "live": "https://www.youtube.com/watch?v=sIvupi1DG74"
     },
@@ -141,13 +141,13 @@
     "title": "Communication club Sono",
     "description": "Réalisation de la communication pour le club Sono, les elements montrés ici ne sont qu'un extrait de la communication realisée pour le club, je vous invite a aller voir notre compte instagram pour voir le reste.",
     "tags": ["Photo", "Communication"],
-    "coverImage": "/images/projects/post_bureau.png",
+    "coverImage": "/images/projects/post_bureau.webp",
     "links": {
       "live": "https://www.instagram.com/la_sono_esiee/"
     },
     "gallery": [
-      "/images/projects/cover_winter.png",
-      "/images/projects/welcome.png"
+      "/images/projects/cover_winter.webp",
+      "/images/projects/welcome.webp"
     ]
   },
   {
@@ -155,7 +155,7 @@
     "title": "Captation de soirée",
     "description": "Captation sur un stand photo pendant une soirée, captation mobile dans la soirée, retouche des photos et réalisation du post récapitulation dans le cadre d'une élection pour le BDE ESIEE Paris",
     "tags": ["Photo", "Communication"],
-    "coverImage": "/images/projects/post_fk.png",
+    "coverImage": "/images/projects/post_fk.webp",
     "links": {
       "live": "https://lightroom.adobe.com/shares/d3a5b56dc964437bba18f6a996c5d085?fbclid=PAT01DUANB8LRleHRuA2FlbQIxMAABp6F41Q9-9ywsfRsiiULZrv5xbeOPx_LSOd3f5c7KxiahsXT2HWvACf7HQ5nT_aem_6vFvjWlyrdYmLINNYbX-Eg"
     },
@@ -166,7 +166,7 @@
     "title": "95%",
     "description": "Court métrage réalisé dans le cadre d'un projet de 2eme année d'IMAC",
     "tags": ["Video"],
-    "coverImage": "/images/projects/95.jpg",
+    "coverImage": "/images/projects/95.webp",
     "links": {
       "live": "https://www.youtube.com/watch?v=gUrIWUjjrtE"
     },
@@ -177,7 +177,7 @@
     "title": "Si Loin Si Proche",
     "description": "Application mobile officielle du festival culturel Si Loin Si Proche, conçue comme une solution générique, personnalisable et en marque blanche pour tout événement. Développée avec React Native (Expo) et TypeScript, elle propose un agenda interactif, une carte dynamique et une gestion des favoris hors-ligne.",
     "tags": ["App Mobile", "Web"],
-    "coverImage": "/images/projects/si_loin_si_proche.png",
+    "coverImage": "/images/projects/si_loin_si_proche.webp",
     "links": {
       "github": "https://github.com/Si-Loin-Si-Proche/app_festival",
       "live": "https://si-loin-si-proche.github.io/app_festival/"
@@ -189,7 +189,7 @@
     "title": "Cam2Con",
     "description": "Cam2Con c'est un projet de photo argentique à travers une expérience mobile. Utilisant React Native et Expo, l'application intègre des shaders Skia temps réel et des filtres de dégradation pour recréer la texture imparfaite du film jetable.",
     "tags": ["App Mobile", "Web"],
-    "coverImage": "/images/projects/cam2con.png",
+    "coverImage": "/images/projects/cam2con.webp",
     "links": {
       "github": "https://github.com/aserlite/cam2con"
     },
@@ -200,14 +200,14 @@
     "title": "Patoplefilm",
     "description": "Patoplefilm est un jeu de cartes à collectionner en ligne basé sur les pires films de l'histoire du cinéma. Ouvrez des boosters pour obtenir des œuvres uniques, classées selon leur score de nullité via l'API TMDB. Cette application interactive et réactive est développée avec Vue 3, Pinia, TypeScript et Tailwind CSS.",
     "tags": ["Web"],
-    "coverImage": "/images/projects/patoplefilm1.png",
+    "coverImage": "/images/projects/patoplefilm1.webp",
     "links": {
       "github": "https://github.com/aserlite/pastoplesfilms",
       "live": "https://aserlite.github.io/pastoplesfilms/"
     },
     "gallery": [
-      "/images/projects/patoplefilm2.png",
-      "/images/projects/patoplefilm3.png"
+      "/images/projects/patoplefilm2.webp",
+      "/images/projects/patoplefilm3.webp"
     ]
   },
   {
@@ -215,24 +215,24 @@
     "title": "Chess",
     "description": "Jeu d'échecs en 3D développé en C++20 exploitant OpenGL pour le rendu graphique et ImGui pour l'interface utilisateur. Le projet intègre une gestion complète des règles du jeu et un adversaire doté d'une intelligence artificielle pour des parties en solo interactives.",
     "tags": ["C++"],
-    "coverImage": "/images/projects/chess.png",
+    "coverImage": "/images/projects/chess.webp",
     "links": {
       "github": "https://github.com/aserlite/chess"
     },
-    "gallery": ["/images/projects/chess2.png"]
+    "gallery": ["/images/projects/chess2.webp"]
   },
   {
     "id": "120",
     "title": "Communication Boiler Room",
     "description": "Réalisation de la communication et organisation d'une soirée type Boiler Room pour mon club La Sono ESIEE.",
     "tags": ["Communication"],
-    "coverImage": "/images/projects/boiler.jpg",
+    "coverImage": "/images/projects/boiler.webp",
     "links": {
       "live": "https://www.instagram.com/la_sono_esiee/"
     },
     "gallery": [
-      "/images/projects/boiler_lineup.jpg",
-      "/images/projects/boiler_story.jpg"
+      "/images/projects/boiler_lineup.webp",
+      "/images/projects/boiler_story.webp"
     ]
   },
   {
@@ -240,15 +240,15 @@
     "title": "MoteurVroum",
     "description": "MoteurVroum est un moteur de simulation 2D ultra-léger en Vanilla JS et HTML5 Canvas, optimisé pour les grilles infinies.\n\nVoici les 11 simulations incluses dans le dépôt :\n\nSandSimulation : Physique de particules interactive (sable, eau, lave, feu, explosions).\nCyberCircuit : Simulateur de flux d'électrons et portes logiques (Wireworld).\nNanoWar : Guerre de territoire haute performance entre colonies de nanobots.\nMapGenerator : Génération procédurale de biomes terrestres via le bruit de Perlin.\nGameOfLife : L'automate cellulaire classique de John Conway.\nDoom : Moteur 3D rétro temps réel en raycasting avec déplacement à la première personne.\nVoxel : Rendu 3D de paysages voxel avec élévation et caméra de vol libre.\nWebcam : Traitement vidéo temps réel avec filtres créatifs (Gameboy, Glitch, Néon).\nAudio : Visualiseur de spectre audio générant des flux cinétiques via le microphone.\nMazeSolver : Génération et résolution automatique de labyrinthes par propagation d'automate.\nTextureMaze : Labyrinthe texturé résolu visuellement pas-à-pas à l'aide d'un algorithme BFS.",
     "tags": ["Web"],
-    "coverImage": "/images/projects/moteurVroum.png",
+    "coverImage": "/images/projects/moteurVroum.webp",
     "links": {
       "github": "https://github.com/aserlite/moteurVroum",
       "live": "https://aserlite.github.io/moteurVroum/"
     },
     "gallery": [
-      "/images/projects/moteurVroum2.png",
-      "/images/projects/moteurVroum3.png",
-      "/images/projects/moteurVroum4.png"
+      "/images/projects/moteurVroum2.webp",
+      "/images/projects/moteurVroum3.webp",
+      "/images/projects/moteurVroum4.webp"
     ]
   },
   {
@@ -256,19 +256,19 @@
     "title": "Armvr",
     "description": "Armvr est un lecteur et visualiseur interactif de DJ sets conçu pour offrir une expérience musicale immersive et synchronisée. Développée avec React, Vite et Wavesurfer.js, l'application propose six modes de visualisation en HTML5 Canvas réagissant en temps réel aux fréquences audio. Elle intègre également une extraction dynamique de palettes de couleurs à partir des pochettes d'albums et une gestion de tracklists interactives.",
     "tags": ["Web", "Musique"],
-    "coverImage": "/images/projects/armvr.png",
+    "coverImage": "/images/projects/armvr.webp",
     "links": {
       "github": "https://github.com/aserlite/armvr",
       "live": "https://aserlite.github.io/armvr/"
     },
-    "gallery": ["/images/projects/armvr2.png", "/images/projects/armvr3.png"]
+    "gallery": ["/images/projects/armvr2.webp", "/images/projects/armvr3.webp"]
   },
   {
     "id": "123",
     "title": "CivDot5",
     "description": "Simulateur de civilisations intégrant génération procédurale, expansion territoriale et dynamiques de guerre. Développé avec React, Zustand et l'API Canvas pour un rendu graphique performant.",
     "tags": ["Web"],
-    "coverImage": "/images/projects/civdot5.png",
+    "coverImage": "/images/projects/civdot5.webp",
     "links": {
       "github": "https://github.com/aserlite/civdot5",
       "live": "https://aserlite.github.io/civdot5/"
@@ -292,7 +292,7 @@
     "title": "Armvr - Set Hardcore Multicam",
     "description": "Capture et post-production complète d'un set DJ hardcore/gabber de 34 minutes : montage multicam synchronisé avec la musique, étalonnage sombre avec LUT personnalisée, vignettage et punch-ins pour diriger le regard. Diffusé sur YouTube, SoundCloud et Mixcloud, où le set s'est classé top 5 des charts Gabber et Early Hardcore.",
     "tags": ["Video", "Musique"],
-    "coverImage": "/images/projects/set_boiler.png",
+    "coverImage": "/images/projects/set_boiler.webp",
     "links": {
       "live": "https://www.youtube.com/watch?v=dA3vjMPTC68"
     },
