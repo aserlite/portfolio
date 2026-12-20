@@ -27,6 +27,8 @@
     "heading": "Projets",
     "headingAccent": "Sélectionnés",
     "filterAll": "Tous",
+    "emptyMessage": "Aucun projet ne correspond à ce filtre.",
+    "emptyReset": "Réinitialiser le filtre",
     "seeMore": "... Voir plus",
     "viewProject": "Voir le projet →",
     "detail": "Détail →",

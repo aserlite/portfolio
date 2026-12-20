@@ -27,6 +27,8 @@
     "heading": "Selected",
     "headingAccent": "Projects",
     "filterAll": "All",
+    "emptyMessage": "No project matches this filter.",
+    "emptyReset": "Reset filter",
     "seeMore": "... Read more",
     "viewProject": "View project →",
     "detail": "Details →",

@@ -48,7 +48,9 @@ function ProjectRow({ project, index }: RowProps) {
         </div>
       </div>
 
-      <div className={`${styles.info}${isReversed ? ` ${styles.infoRight}` : ''}`}>
+      <div
+        className={`${styles.info}${isReversed ? ` ${styles.infoRight}` : ''}`}
+      >
         <h2 className={styles.rowTitle}>{project.title}</h2>
 
         <ul className={styles.tags}>
@@ -68,7 +70,9 @@ function ProjectRow({ project, index }: RowProps) {
           )}
         </p>
 
-        <div className={`${styles.rowLinks}${isReversed ? ` ${styles.rowLinksRight}` : ''}`}>
+        <div
+          className={`${styles.rowLinks}${isReversed ? ` ${styles.rowLinksRight}` : ''}`}
+        >
           {project.links.live && (
             <a
               href={project.links.live}
@@ -98,6 +102,13 @@ function ProjectRow({ project, index }: RowProps) {
   );
 }
 
+const ALL_FILTER = 'all';
+
+interface FilterCategory {
+  id: string;
+  label: string;
+}
+
 export default function Projects() {
   const { t } = useTranslation();
   const lang = i18n.language;
@@ -108,22 +119,31 @@ export default function Projects() {
     description: t('projects.metaDescription'),
   });
 
-  const categories = useMemo(
-    () => [t('projects.filterAll'), ...Array.from(new Set(allProjects.flatMap((p) => p.tags)))],
-    [allProjects, t],
+  // IDs stables : 'all' ou le tag (identique FR/EN — les tags ne sont pas
+  // traduits). Le libellé traduit n'est JAMAIS persisté : c'est lui qui
+  // cassait le filtre au toggle de langue (« Tous » ≠ « All »).
+  const categories = useMemo<FilterCategory[]>(
+    () => [
+      { id: ALL_FILTER, label: t('projects.filterAll') },
+      ...Array.from(new Set(allProjects.flatMap((p) => p.tags))).map((tag) => ({
+        id: tag,
+        label: tag,
+      })),
+    ],
+    [allProjects, t]
   );
 
-  const [activeFilter, setActiveFilter] = useState<string>(() => {
-    return sessionStorage.getItem('projects-filter') ?? t('projects.filterAll');
-  });
+  const [activeFilter, setActiveFilter] = useState<string>(
+    () => sessionStorage.getItem('projects-filter') ?? ALL_FILTER
+  );
 
-  const handleFilter = (cat: string) => {
-    setActiveFilter(cat);
-    sessionStorage.setItem('projects-filter', cat);
+  const handleFilter = (id: string) => {
+    setActiveFilter(id);
+    sessionStorage.setItem('projects-filter', id);
   };
 
   const filtered =
-    activeFilter === t('projects.filterAll') || !categories.includes(activeFilter)
+    activeFilter === ALL_FILTER
       ? allProjects
       : allProjects.filter((p) => p.tags.includes(activeFilter));
 
@@ -133,29 +153,49 @@ export default function Projects() {
         <h1 className={styles.heading}>
           {t('projects.heading')}
           <br />
-          <span className={styles.headingAccent}>{t('projects.headingAccent')}</span>
+          <span className={styles.headingAccent}>
+            {t('projects.headingAccent')}
+          </span>
         </h1>
 
-        <div className={styles.filters} role="group" aria-label={t('projects.filterAll')}>
+        <div
+          className={styles.filters}
+          role="group"
+          aria-label={t('projects.filterAll')}
+        >
           {categories.map((cat) => (
             <button
-              key={cat}
-              onClick={() => handleFilter(cat)}
-              className={`${styles.filterBtn}${activeFilter === cat ? ` ${styles.filterBtnActive}` : ''}`}
+              key={cat.id}
+              type="button"
+              onClick={() => handleFilter(cat.id)}
+              className={`${styles.filterBtn}${activeFilter === cat.id ? ` ${styles.filterBtnActive}` : ''}`}
             >
-              {cat}
+              {cat.label}
             </button>
           ))}
         </div>
 
-        <div>
-          {filtered.map((project, i) => (
-            <div key={project.id}>
-              <ProjectRow project={project} index={i} />
-              {i < filtered.length - 1 && <Separator />}
-            </div>
-          ))}
-        </div>
+        {filtered.length === 0 ? (
+          <div className={styles.emptyState}>
+            <p className={styles.emptyMessage}>{t('projects.emptyMessage')}</p>
+            <button
+              type="button"
+              onClick={() => handleFilter(ALL_FILTER)}
+              className={styles.filterBtn}
+            >
+              {t('projects.emptyReset')}
+            </button>
+          </div>
+        ) : (
+          <div>
+            {filtered.map((project, i) => (
+              <div key={project.id}>
+                <ProjectRow project={project} index={i} />
+                {i < filtered.length - 1 && <Separator />}
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );
