@@ -168,6 +168,7 @@ export default function Projects() {
               key={cat.id}
               type="button"
               onClick={() => handleFilter(cat.id)}
+              aria-pressed={activeFilter === cat.id}
               className={`${styles.filterBtn}${activeFilter === cat.id ? ` ${styles.filterBtnActive}` : ''}`}
             >
               {cat.label}

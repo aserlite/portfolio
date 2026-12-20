@@ -9,6 +9,9 @@
   "languageSwitcher": {
     "label": "Choose language"
   },
+  "a11y": {
+    "skipLink": "Skip to content"
+  },
   "themes": {
     "kineticWords": ["ARTHUR", "TECHNO", "DEV WEB", "DESIGN"]
   },
