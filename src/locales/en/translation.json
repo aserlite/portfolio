@@ -16,6 +16,10 @@
     "typedWords": ["Web Dev", "Photo", "DJ"],
     "ctaProjects": "See my projects",
     "ctaContact": "Get in touch",
+    "scrollHint": "Scroll for more",
+    "latestHeading": "Latest",
+    "latestHeadingAccent": "projects",
+    "viewAllProjects": "View all projects",
     "metaTitle": "Arthur Cuvillon — Portfolio",
     "metaDescription": "Creative developer, IMAC engineer at ESIEE Paris. Web, mobile and WebGL projects, short films and communication."
   },

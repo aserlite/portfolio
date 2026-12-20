@@ -16,6 +16,10 @@
     "typedWords": ["Dev Web", "Photo", "DJ"],
     "ctaProjects": "Voir mes projets",
     "ctaContact": "Me contacter",
+    "scrollHint": "Scroll pour découvrir",
+    "latestHeading": "Derniers",
+    "latestHeadingAccent": "projets",
+    "viewAllProjects": "Voir tous les projets",
     "metaTitle": "Arthur Cuvillon — Portfolio",
     "metaDescription": "Développeur créatif, ingénieur IMAC ESIEE Paris. Projets web, mobile, WebGL, court-métrages et communication."
   },

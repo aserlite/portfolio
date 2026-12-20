@@ -2,10 +2,12 @@
 
 .hero {
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 2rem;
+  padding: 0 2rem 5rem;
+  position: relative;
   animation: fadeIn 0.8s ease both;
 }
 
@@ -152,6 +154,53 @@
   border: var(--btn-ghost-hover-border);
   box-shadow: var(--btn-ghost-hover-shadow);
   transform: var(--btn-ghost-hover-transform, translateY(-2px));
+}
+
+/* ── Indicateur de scroll ── */
+.scrollHint {
+  position: absolute;
+  bottom: 1.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(240, 240, 240, 0.5);
+  text-decoration: none;
+  transition: color 0.3s ease;
+  animation: fadeIn 0.8s 1s ease both;
+}
+
+.scrollHint:hover {
+  color: #f0f0f0;
+}
+
+.scrollHintText {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.scrollHintArrow {
+  animation: bounce 2s ease infinite;
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrollHintArrow {
+    animation: none;
+  }
 }
 
 /* ── Animations ── */
