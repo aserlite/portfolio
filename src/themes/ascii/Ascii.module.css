@@ -1,8 +1,8 @@
-
 :global(.theme-ascii) {
   font-family: 'VT323', monospace;
   color: #00ff00;
   --nav-bg: rgba(0, 0, 0, 0.95);
+  --focus-ring: #00ff00;
 }
 
 :global(.theme-ascii p),
@@ -14,24 +14,23 @@
 }
 
 :global(.theme-ascii) {
-
   --btn-radius: 0px;
-  
+
   --btn-primary-bg: #000000;
   --btn-primary-color: #00ff00;
   --btn-primary-border: 1px solid #00ff00;
   --btn-primary-shadow: none;
   --btn-primary-backdrop: none;
-  
+
   --btn-primary-hover-bg: #00ff00;
   --btn-primary-hover-color: #000000;
   --btn-primary-hover-border: 1px solid #00ff00;
   --btn-primary-hover-shadow: 0 0 10px #00ff00;
   --btn-primary-hover-transform: none;
-  
+
   --btn-ghost-color: #00ff00;
   --btn-ghost-border: 1px dashed #00ff00;
-  
+
   --btn-ghost-hover-bg: rgba(0, 255, 0, 0.2);
   --btn-ghost-hover-color: #00ff00;
   --btn-ghost-hover-border: 1px solid #00ff00;
@@ -77,14 +76,16 @@
 }
 
 :global(.theme-ascii section#accueil img) {
-  filter: grayscale(110%) contrast(120%) brightness(0.7) sepia(100%) hue-rotate(70deg) saturate(500%) !important;
+  filter: grayscale(110%) contrast(120%) brightness(0.7) sepia(100%)
+    hue-rotate(70deg) saturate(500%) !important;
   opacity: 0.9;
   mix-blend-mode: hard-light;
   transition: all 0.4s ease;
 }
 
 :global(.theme-ascii section#accueil img:hover) {
-  filter: grayscale(0%) contrast(100%) brightness(1) sepia(0%) hue-rotate(0deg) saturate(100%) !important;
+  filter: grayscale(0%) contrast(100%) brightness(1) sepia(0%) hue-rotate(0deg)
+    saturate(100%) !important;
   opacity: 1;
   mix-blend-mode: normal;
 }

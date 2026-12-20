@@ -2,6 +2,7 @@
   font-family: 'Space Mono', monospace;
   color: #e0f2fe;
   --nav-bg: rgba(4, 16, 33, 0.85);
+  --focus-ring: #38bdf8;
 
   --portrait-overlay-bg: #38bdf8;
   --portrait-overlay-blend: color;

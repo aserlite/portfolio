@@ -1,5 +1,6 @@
 :global(.theme-highway) {
   font-family: 'Outfit', sans-serif;
+  --focus-ring: #ff4500;
 }
 
 :global(.theme-highway h1),

@@ -10,6 +10,7 @@
   font-family: 'Space Mono', monospace !important;
   color: #00ffcc;
   --nav-bg: rgba(1, 5, 10, 0.9);
+  --focus-ring: #00ffcc;
   text-shadow: 0 0 4px rgba(0, 255, 204, 0.4);
 }
 

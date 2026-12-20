@@ -15,7 +15,11 @@ html {
 }
 
 body {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family:
+    'Inter',
+    system-ui,
+    -apple-system,
+    sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background-color: #0a0a0a;
@@ -64,4 +68,20 @@ video {
   gap: 1.5rem;
   padding: 8rem 2rem;
   min-height: 60vh;
+}
+
+/* ── Accessibilité : focus visible clavier ─────────────────────
+   Anneau sur TOUT élément focusé au clavier. Chaque thème surcharge
+   --focus-ring dans ses variables (contraste garanti par thème).
+   Jamais de outline: none sans remplacement. */
+:focus-visible {
+  outline: 2px solid var(--focus-ring, #7dd3fc);
+  outline-offset: 2px;
+}
+
+/* Thème minimal : minimal.css n'est PAS importé (ses variables ne sont
+   jamais chargées — voir analyse des écarts validée par l'utilisateur).
+   Le ring est défini ici pour ne changer aucun pixel du look actuel. */
+.theme-minimal {
+  --focus-ring: #f0f0f0;
 }

@@ -4,6 +4,7 @@
 
 :global(.theme-kinetic) {
   --nav-bg: rgba(10, 10, 10, 0.85);
+  --focus-ring: #f0f0f0;
 
   --portrait-radius: 0px;
   --portrait-overlay-bg: transparent;
@@ -49,9 +50,18 @@
   white-space: nowrap;
 }
 
-.layer1 { top: 6%;  transform: rotate(-2deg); }
-.layer2 { top: 40%; transform: rotate(3deg); }
-.layer3 { top: 70%; transform: rotate(-1deg); }
+.layer1 {
+  top: 6%;
+  transform: rotate(-2deg);
+}
+.layer2 {
+  top: 40%;
+  transform: rotate(3deg);
+}
+.layer3 {
+  top: 70%;
+  transform: rotate(-1deg);
+}
 
 /* 2 séquences identiques en max-content : translateX(-50%) boucle sans couture */
 .track {
@@ -78,7 +88,7 @@
 
 .layer2 .word {
   font-size: 12vw;
-  -webkit-text-stroke-color: rgba(240, 240, 240, 0.10);
+  -webkit-text-stroke-color: rgba(240, 240, 240, 0.1);
 }
 
 .layer3 .word {
@@ -87,13 +97,23 @@
 }
 
 /* Animation strictement en translateX : compositing GPU, zéro repaint */
-.layer1 .track { animation: kinetic-scroll 70s linear infinite; }
-.layer2 .track { animation: kinetic-scroll 100s linear infinite reverse; }
-.layer3 .track { animation: kinetic-scroll 55s linear infinite; }
+.layer1 .track {
+  animation: kinetic-scroll 70s linear infinite;
+}
+.layer2 .track {
+  animation: kinetic-scroll 100s linear infinite reverse;
+}
+.layer3 .track {
+  animation: kinetic-scroll 55s linear infinite;
+}
 
 @keyframes kinetic-scroll {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -6,6 +6,7 @@
 
 .theme-dither {
   --nav-bg: rgba(11, 14, 20, 0.85);
+  --focus-ring: #eaf2ff;
 
   --portrait-radius: 0px;
   --portrait-overlay-bg: transparent;
@@ -44,13 +45,16 @@ div.theme-dither h3,
 div.theme-dither h4 {
   font-family: 'Handjet', 'Courier New', monospace;
   font-weight: 800;
-  font-variation-settings: 'ELGR' 1, 'ELSH' 0;
+  font-variation-settings:
+    'ELGR' 1,
+    'ELSH' 0;
   text-transform: uppercase;
   letter-spacing: 0.02em;
 }
 
 .theme-dither section#accueil img {
-  filter: url(#dither-portrait) grayscale(1) contrast(1.05) sepia(0.6) hue-rotate(190deg) saturate(2.2) brightness(0.95);
+  filter: url(#dither-portrait) grayscale(1) contrast(1.05) sepia(0.6)
+    hue-rotate(190deg) saturate(2.2) brightness(0.95);
   transition: filter 0.5s ease;
 }
 
