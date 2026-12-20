@@ -1,0 +1,284 @@
+/* ============================================================
+   theme-variables.css — Source de vérité UNIQUE des variables
+   de thème (custom properties) pour les 8 thèmes.
+
+   Importé STATiquement dans main.tsx : les variables sont donc
+   disponibles dans le CSS initial, AVANT le chargement de tout
+   chunk lazy. Fini le FOUC au switch de thème (les `var(--btn-*)`
+   sans fallback ne résolvent plus à « undefined » pendant le
+   chargement du background).
+
+   Règle : une seule source de vérité par thème. Les CSS des
+   backgrounds lazy ne définissent PLUS aucune custom property ;
+   ils ne gardent que leurs styles de composant/layout et leurs
+   règles descendants (titres, portrait, halo de focus).
+
+   Note : les propriétés non-variable portées par l'élément
+   `.theme-*` lui-même (font-family, color…) restent dans les CSS
+   lazy des thèmes concernés — seul le thème `minimal`, qui n'a
+   pas de background lazy, voit ses propriétés de base consolidées
+   ici (sinon elles ne chargeraient jamais).
+   ============================================================ */
+
+/* ── Dither (défaut) ────────────────────────────────────────── */
+.theme-dither {
+  --nav-bg: rgba(11, 14, 20, 0.85);
+  --focus-ring: #eaf2ff;
+
+  --portrait-radius: 0px;
+  --portrait-overlay-bg: transparent;
+  --portrait-overlay-blend: normal;
+  --portrait-overlay-opacity: 0;
+
+  --btn-radius: 0px;
+  --btn-primary-bg: #eaf2ff;
+  --btn-primary-color: #0b0e14;
+  --btn-primary-border: none;
+  --btn-primary-shadow: none;
+  --btn-primary-backdrop: none;
+  --btn-primary-hover-bg: #fff;
+  --btn-primary-hover-color: #0b0e14;
+  --btn-primary-hover-shadow: none;
+  --btn-primary-hover-transform: none;
+
+  --btn-ghost-bg: transparent;
+  --btn-ghost-color: #eaf2ff;
+  --btn-ghost-border: 1px solid rgba(234, 242, 255, 0.4);
+  --btn-ghost-shadow: none;
+  --btn-ghost-backdrop: none;
+  --btn-ghost-hover-bg: transparent;
+  --btn-ghost-hover-color: #fff;
+  --btn-ghost-hover-border: 1px solid #fff;
+  --btn-ghost-hover-shadow: none;
+  --btn-ghost-hover-transform: none;
+}
+
+/* ── Fluid ──────────────────────────────────────────────────── */
+.theme-fluid {
+  --focus-ring: #ffffff;
+
+  --portrait-radius: 24px;
+  --portrait-overlay-bg: linear-gradient(135deg, #1d4ba7, #88ccff);
+  --portrait-overlay-blend: color;
+  --portrait-overlay-opacity: 0.5;
+
+  --btn-radius: 25px;
+  --btn-primary-bg: rgba(255, 255, 255, 0.1);
+  --btn-primary-color: #fff;
+  --btn-primary-border: 1px solid rgba(255, 255, 255, 0.25);
+  --btn-primary-shadow:
+    0 8px 32px 0 rgba(0, 0, 0, 0.3), inset 0 0 10px rgba(255, 255, 255, 0.1);
+  --btn-primary-backdrop: blur(16px);
+  --btn-primary-hover-bg: rgba(255, 255, 255, 0.2);
+  --btn-primary-hover-color: #fff;
+  --btn-primary-hover-shadow:
+    0 0 25px rgba(255, 255, 255, 0.4), inset 0 0 15px rgba(255, 255, 255, 0.2);
+  --btn-primary-hover-transform: translateY(-3px) scale(1.02);
+
+  --btn-ghost-bg: rgba(0, 0, 0, 0.5);
+  --btn-ghost-color: rgba(255, 255, 255, 0.95);
+  --btn-ghost-border: 1px solid rgba(255, 255, 255, 0.3);
+  --btn-ghost-shadow: 0 4px 15px 0 rgba(0, 0, 0, 0.2);
+  --btn-ghost-backdrop: blur(12px);
+  --btn-ghost-hover-bg: rgba(255, 255, 255, 0.08);
+  --btn-ghost-hover-color: #fff;
+  --btn-ghost-hover-border: 1px solid rgba(255, 255, 255, 0.3);
+  --btn-ghost-hover-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+  --btn-ghost-hover-transform: translateY(-3px) scale(1.02);
+}
+
+/* ── Blueprint ──────────────────────────────────────────────── */
+.theme-blueprint {
+  --nav-bg: rgba(4, 16, 33, 0.85);
+  --focus-ring: #38bdf8;
+
+  --portrait-overlay-bg: #38bdf8;
+  --portrait-overlay-blend: color;
+  --portrait-overlay-opacity: 0.85;
+
+  --btn-radius: 0px;
+  --btn-primary-bg: rgba(4, 16, 33, 0.7);
+  --btn-primary-color: #38bdf8;
+  --btn-primary-border: 1px dashed #38bdf8;
+  --btn-primary-shadow:
+    0 0 12px rgba(56, 189, 248, 0.15), inset 0 0 10px rgba(56, 189, 248, 0.1);
+  --btn-primary-backdrop: blur(4px);
+  --btn-primary-hover-bg: #38bdf8;
+  --btn-primary-hover-color: #041021;
+  --btn-primary-hover-border: 1px dashed #041021;
+  --btn-primary-hover-shadow:
+    0 0 20px rgba(56, 189, 248, 0.5), inset 0 0 10px rgba(255, 255, 255, 0.2);
+  --btn-primary-hover-transform: translateY(-2px);
+
+  --btn-ghost-color: #38bdf8;
+  --btn-ghost-border: 1px solid rgba(56, 189, 248, 0.3);
+  --btn-ghost-hover-bg: rgba(56, 189, 248, 0.1);
+  --btn-ghost-hover-color: #e0f2fe;
+  --btn-ghost-hover-border: 1px solid #38bdf8;
+}
+
+/* ── Ascii ──────────────────────────────────────────────────── */
+.theme-ascii {
+  --nav-bg: rgba(0, 0, 0, 0.95);
+  --focus-ring: #00ff00;
+
+  --btn-radius: 0px;
+  --btn-primary-bg: #000000;
+  --btn-primary-color: #00ff00;
+  --btn-primary-border: 1px solid #00ff00;
+  --btn-primary-shadow: none;
+  --btn-primary-backdrop: none;
+  --btn-primary-hover-bg: #00ff00;
+  --btn-primary-hover-color: #000000;
+  --btn-primary-hover-border: 1px solid #00ff00;
+  --btn-primary-hover-shadow: 0 0 10px #00ff00;
+  --btn-primary-hover-transform: none;
+
+  --btn-ghost-color: #00ff00;
+  --btn-ghost-border: 1px dashed #00ff00;
+  --btn-ghost-hover-bg: rgba(0, 255, 0, 0.2);
+  --btn-ghost-hover-color: #00ff00;
+  --btn-ghost-hover-border: 1px solid #00ff00;
+}
+
+/* ── Highway ────────────────────────────────────────────────── */
+.theme-highway {
+  --focus-ring: #ff4500;
+
+  --portrait-radius: 4px;
+  --portrait-overlay-bg: linear-gradient(
+    135deg,
+    rgba(255, 60, 0, 0.4),
+    rgba(20, 20, 30, 0.8)
+  );
+  --portrait-overlay-blend: overlay;
+  --portrait-overlay-opacity: 0.8;
+
+  --btn-radius: 4px;
+  --btn-primary-bg: #1a1a1a;
+  --btn-primary-color: #ff4500;
+  --btn-primary-border: 1px solid #ff4500;
+  --btn-primary-shadow: 0 0 10px rgba(255, 69, 0, 0.3);
+  --btn-primary-backdrop: none;
+  --btn-primary-hover-bg: #ff4500;
+  --btn-primary-hover-color: #0a0a0a;
+  --btn-primary-hover-shadow: 0 0 20px rgba(255, 69, 0, 0.6);
+  --btn-primary-hover-transform: translateY(-2px);
+
+  --btn-ghost-bg: transparent;
+  --btn-ghost-color: #f0f0f0;
+  --btn-ghost-border: 1px solid rgba(240, 240, 240, 0.2);
+  --btn-ghost-shadow: none;
+  --btn-ghost-backdrop: none;
+  --btn-ghost-hover-bg: rgba(255, 255, 255, 0.05);
+  --btn-ghost-hover-color: #ffffff;
+  --btn-ghost-hover-border: 1px solid rgba(240, 240, 240, 0.5);
+  --btn-ghost-hover-shadow: none;
+  --btn-ghost-hover-transform: translateY(-2px);
+}
+
+/* ── Lidar ──────────────────────────────────────────────────── */
+.theme-lidar {
+  --nav-bg: rgba(1, 5, 10, 0.9);
+  --focus-ring: #00ffcc;
+
+  --portrait-overlay-bg: transparent;
+  --portrait-overlay-blend: normal;
+  --portrait-overlay-opacity: 0;
+
+  --btn-radius: 2px;
+  --btn-primary-bg: rgba(0, 255, 204, 0.05);
+  --btn-primary-color: #00ffcc;
+  --btn-primary-border: 1px solid #00ffcc;
+  --btn-primary-shadow:
+    0 0 10px rgba(0, 255, 204, 0.2), inset 0 0 5px rgba(0, 255, 204, 0.1);
+  --btn-primary-backdrop: blur(2px);
+  --btn-primary-hover-bg: rgba(0, 255, 204, 0.2);
+  --btn-primary-hover-color: #ffffff;
+  --btn-primary-hover-border: 1px solid #ffffff;
+  --btn-primary-hover-shadow:
+    0 0 15px rgba(0, 255, 204, 0.4), inset 0 0 10px rgba(0, 255, 204, 0.2);
+  --btn-primary-hover-transform: none;
+
+  --btn-ghost-color: #00ffcc;
+  --btn-ghost-border: 1px solid rgba(0, 255, 204, 0.3);
+  --btn-ghost-hover-bg: rgba(0, 255, 204, 0.1);
+  --btn-ghost-hover-color: #ffffff;
+  --btn-ghost-hover-border: 1px solid #00ffcc;
+}
+
+/* ── Kinetic ────────────────────────────────────────────────── */
+.theme-kinetic {
+  --nav-bg: rgba(10, 10, 10, 0.85);
+  --focus-ring: #f0f0f0;
+
+  --portrait-radius: 0px;
+  --portrait-overlay-bg: transparent;
+  --portrait-overlay-blend: normal;
+  --portrait-overlay-opacity: 0;
+
+  --btn-radius: 0px;
+  --btn-primary-bg: #f0f0f0;
+  --btn-primary-color: #000;
+  --btn-primary-border: none;
+  --btn-primary-shadow: none;
+  --btn-primary-backdrop: none;
+  --btn-primary-hover-bg: #fff;
+  --btn-primary-hover-color: #000;
+  --btn-primary-hover-shadow: none;
+  --btn-primary-hover-transform: none;
+
+  --btn-ghost-bg: transparent;
+  --btn-ghost-color: #f0f0f0;
+  --btn-ghost-border: 1px solid #f0f0f0;
+  --btn-ghost-shadow: none;
+  --btn-ghost-backdrop: none;
+  --btn-ghost-hover-bg: transparent;
+  --btn-ghost-hover-color: #fff;
+  --btn-ghost-hover-border: 1px solid #fff;
+  --btn-ghost-hover-shadow: none;
+  --btn-ghost-hover-transform: none;
+}
+
+/* ── Minimal ────────────────────────────────────────────────── */
+/* Thème sans background lazy : ses propriétés de base (fond, layout)
+   sont consolidées ici avec ses variables — c'est le seul endroit
+   où elles sont chargées. --focus-ring consolidé depuis l'ancien
+   workaround de global.css. */
+.theme-minimal {
+  background: #000;
+  color: #f0f0f0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+
+  --nav-bg: rgba(0, 0, 0, 0.95);
+  --focus-ring: #f0f0f0;
+
+  --portrait-radius: 0px;
+  --portrait-overlay-bg: transparent;
+  --portrait-overlay-blend: normal;
+  --portrait-overlay-opacity: 0;
+
+  --btn-radius: 0px;
+  --btn-primary-bg: #f0f0f0;
+  --btn-primary-color: #000;
+  --btn-primary-border: none;
+  --btn-primary-shadow: none;
+  --btn-primary-backdrop: none;
+  --btn-primary-hover-bg: #fff;
+  --btn-primary-hover-color: #000;
+  --btn-primary-hover-shadow: none;
+  --btn-primary-hover-transform: none;
+
+  --btn-ghost-bg: transparent;
+  --btn-ghost-color: #f0f0f0;
+  --btn-ghost-border: 1px solid #f0f0f0;
+  --btn-ghost-shadow: none;
+  --btn-ghost-backdrop: none;
+  --btn-ghost-hover-bg: transparent;
+  --btn-ghost-hover-color: #fff;
+  --btn-ghost-hover-border: 1px solid #fff;
+  --btn-ghost-hover-shadow: none;
+  --btn-ghost-hover-transform: none;
+}

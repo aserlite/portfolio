@@ -1,8 +1,8 @@
+/* Variables du thème : déplacées dans src/styles/theme-variables.css
+   (chargé statiquement). Ce bloc ne garde que font-family/color. */
 :global(.theme-ascii) {
   font-family: 'VT323', monospace;
   color: #00ff00;
-  --nav-bg: rgba(0, 0, 0, 0.95);
-  --focus-ring: #00ff00;
 }
 
 :global(.theme-ascii p),
@@ -11,29 +11,6 @@
 :global(.theme-ascii .project-description),
 :global(.theme-ascii .contact-intro) {
   font-size: 1.15rem !important;
-}
-
-:global(.theme-ascii) {
-  --btn-radius: 0px;
-
-  --btn-primary-bg: #000000;
-  --btn-primary-color: #00ff00;
-  --btn-primary-border: 1px solid #00ff00;
-  --btn-primary-shadow: none;
-  --btn-primary-backdrop: none;
-
-  --btn-primary-hover-bg: #00ff00;
-  --btn-primary-hover-color: #000000;
-  --btn-primary-hover-border: 1px solid #00ff00;
-  --btn-primary-hover-shadow: 0 0 10px #00ff00;
-  --btn-primary-hover-transform: none;
-
-  --btn-ghost-color: #00ff00;
-  --btn-ghost-border: 1px dashed #00ff00;
-
-  --btn-ghost-hover-bg: rgba(0, 255, 0, 0.2);
-  --btn-ghost-hover-color: #00ff00;
-  --btn-ghost-hover-border: 1px solid #00ff00;
 }
 
 :global(.theme-ascii .project-card),

@@ -6,45 +6,24 @@
    Lidar.module.css
    ============================================================ */
 
+/* Variables du thème : déplacées dans src/styles/theme-variables.css
+   (chargé statiquement, scope .theme-lidar). Ce bloc ne garde que les
+   propriétés non-variable portées par l'élément .theme-lidar. */
 :global(.theme-lidar) {
   font-family: 'Space Mono', monospace !important;
   color: #00ffcc;
-  --nav-bg: rgba(1, 5, 10, 0.9);
-  --focus-ring: #00ffcc;
   text-shadow: 0 0 4px rgba(0, 255, 204, 0.4);
 }
 
+/* Fond de la nav : consomme --nav-bg (défini statiquement sur
+   .theme-lidar dans theme-variables.css, hérité par la nav). Les
+   custom properties de boutons/portrait qui étaient définies ici
+   (scope nav) ont été remontées sur .theme-lidar dans
+   theme-variables.css. */
 :global(.theme-lidar) nav {
   background: var(--nav-bg) !important;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-
-  --portrait-overlay-bg: transparent;
-  --portrait-overlay-blend: normal;
-  --portrait-overlay-opacity: 0;
-
-  --btn-radius: 2px;
-
-  --btn-primary-bg: rgba(0, 255, 204, 0.05);
-  --btn-primary-color: #00ffcc;
-  --btn-primary-border: 1px solid #00ffcc;
-  --btn-primary-shadow:
-    0 0 10px rgba(0, 255, 204, 0.2), inset 0 0 5px rgba(0, 255, 204, 0.1);
-  --btn-primary-backdrop: blur(2px);
-
-  --btn-primary-hover-bg: rgba(0, 255, 204, 0.2);
-  --btn-primary-hover-color: #ffffff;
-  --btn-primary-hover-border: 1px solid #ffffff;
-  --btn-primary-hover-shadow:
-    0 0 15px rgba(0, 255, 204, 0.4), inset 0 0 10px rgba(0, 255, 204, 0.2);
-  --btn-primary-hover-transform: none;
-
-  --btn-ghost-color: #00ffcc;
-  --btn-ghost-border: 1px solid rgba(0, 255, 204, 0.3);
-
-  --btn-ghost-hover-bg: rgba(0, 255, 204, 0.1);
-  --btn-ghost-hover-color: #ffffff;
-  --btn-ghost-hover-border: 1px solid #00ffcc;
 }
 
 :global(.theme-lidar h1),

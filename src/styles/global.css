@@ -71,19 +71,12 @@ video {
 }
 
 /* ── Accessibilité : focus visible clavier ─────────────────────
-   Anneau sur TOUT élément focusé au clavier. Chaque thème surcharge
-   --focus-ring dans ses variables (contraste garanti par thème).
-   Jamais de outline: none sans remplacement. */
+   Anneau sur TOUT élément focusé au clavier. Chaque thème définit
+   --focus-ring dans src/styles/theme-variables.css (chargé statiquement,
+   y compris minimal). Jamais de outline: none sans remplacement. */
 :focus-visible {
   outline: 2px solid var(--focus-ring, #7dd3fc);
   outline-offset: 2px;
-}
-
-/* Thème minimal : minimal.css n'est PAS importé (ses variables ne sont
-   jamais chargées — voir analyse des écarts validée par l'utilisateur).
-   Le ring est défini ici pour ne changer aucun pixel du look actuel. */
-.theme-minimal {
-  --focus-ring: #f0f0f0;
 }
 
 /* ── Reduced motion : coupe toutes les animations/transitions CSS ──

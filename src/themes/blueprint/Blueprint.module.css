@@ -1,35 +1,9 @@
+/* Variables du thème : déplacées dans src/styles/theme-variables.css
+   (chargé statiquement). Ce bloc ne garde que les propriétés
+   typographiques portées par l'élément .theme-blueprint lui-même. */
 :global(.theme-blueprint) {
   font-family: 'Space Mono', monospace;
   color: #e0f2fe;
-  --nav-bg: rgba(4, 16, 33, 0.85);
-  --focus-ring: #38bdf8;
-
-  --portrait-overlay-bg: #38bdf8;
-  --portrait-overlay-blend: color;
-  --portrait-overlay-opacity: 0.85;
-
-  --btn-radius: 0px;
-
-  --btn-primary-bg: rgba(4, 16, 33, 0.7);
-  --btn-primary-color: #38bdf8;
-  --btn-primary-border: 1px dashed #38bdf8;
-  --btn-primary-shadow:
-    0 0 12px rgba(56, 189, 248, 0.15), inset 0 0 10px rgba(56, 189, 248, 0.1);
-  --btn-primary-backdrop: blur(4px);
-
-  --btn-primary-hover-bg: #38bdf8;
-  --btn-primary-hover-color: #041021;
-  --btn-primary-hover-border: 1px dashed #041021;
-  --btn-primary-hover-shadow:
-    0 0 20px rgba(56, 189, 248, 0.5), inset 0 0 10px rgba(255, 255, 255, 0.2);
-  --btn-primary-hover-transform: translateY(-2px);
-
-  --btn-ghost-color: #38bdf8;
-  --btn-ghost-border: 1px solid rgba(56, 189, 248, 0.3);
-
-  --btn-ghost-hover-bg: rgba(56, 189, 248, 0.1);
-  --btn-ghost-hover-color: #e0f2fe;
-  --btn-ghost-hover-border: 1px solid #38bdf8;
 }
 
 :global(.theme-blueprint h1),

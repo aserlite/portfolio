@@ -1,54 +1,14 @@
 /* ============================================================
-   fluid.css — Surcharges de variables CSS pour le thème Fluid
-   Importé par FluidBackground.tsx, chargé uniquement quand
-   le thème Fluid est actif.
+   fluid.css — Styles du thème Fluid (HORS variables).
+   Les custom properties du thème vivent dans
+   src/styles/theme-variables.css (chargé statiquement dans main.tsx).
+   Ce fichier, importé par FluidBackground.tsx (chunk lazy), ne
+   garde que le halo de focus propre au shader.
    ============================================================ */
 
-.theme-fluid {
-  /* Ring blanc + halo sombre (règle en fin de fichier) : le shader a des
-     zones claires ET sombres, aucune couleur simple ne contraste sur les deux. */
-  --focus-ring: #ffffff;
-
-  /* ── Portrait ── */
-  --portrait-radius: 24px;
-  --portrait-overlay-bg: linear-gradient(135deg, #1d4ba7, #88ccff);
-  --portrait-overlay-blend: color;
-  --portrait-overlay-opacity: 0.5;
-
-  /* ── Boutons — Glassmorphism ── */
-  --btn-radius: 25px;
-
-  --btn-primary-bg: rgba(255, 255, 255, 0.1);
-  --btn-primary-color: #fff;
-  --btn-primary-border: 1px solid rgba(255, 255, 255, 0.25);
-  --btn-primary-shadow:
-    0 8px 32px 0 rgba(0, 0, 0, 0.3), inset 0 0 10px rgba(255, 255, 255, 0.1);
-  --btn-primary-backdrop: blur(16px);
-
-  --btn-primary-hover-bg: rgba(255, 255, 255, 0.2);
-  --btn-primary-hover-color: #fff;
-  --btn-primary-hover-shadow:
-    0 0 25px rgba(255, 255, 255, 0.4), inset 0 0 15px rgba(255, 255, 255, 0.2);
-  --btn-primary-hover-transform: translateY(-3px) scale(1.02);
-
-  /* Contraste AA garanti même sur les zones claires du shader :
-     scrim sombre renforcé + texte quasi opaque (pire cas mesuré : 5,67:1,
-     hover 5,07:1 — avant : 1,74:1, illisible). */
-  --btn-ghost-bg: rgba(0, 0, 0, 0.5);
-  --btn-ghost-color: rgba(255, 255, 255, 0.95);
-  --btn-ghost-border: 1px solid rgba(255, 255, 255, 0.3);
-  --btn-ghost-shadow: 0 4px 15px 0 rgba(0, 0, 0, 0.2);
-  --btn-ghost-backdrop: blur(12px);
-
-  --btn-ghost-hover-bg: rgba(255, 255, 255, 0.08);
-  --btn-ghost-hover-color: #fff;
-  --btn-ghost-hover-border: 1px solid rgba(255, 255, 255, 0.3);
-  --btn-ghost-hover-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
-  --btn-ghost-hover-transform: translateY(-3px) scale(1.02);
-}
-
 /* Halo sombre derrière l'anneau de focus blanc : garantit la visibilité
-   sur les zones claires du shader animé. Ne s'applique qu'au focus. */
+   sur les zones claires du shader animé. Ne s'applique qu'au focus.
+   --focus-ring (blanc) est défini dans theme-variables.css. */
 .theme-fluid :focus-visible {
   box-shadow: 0 0 0 4px rgba(10, 10, 10, 0.85);
 }
