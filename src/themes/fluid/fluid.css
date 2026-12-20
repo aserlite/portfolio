@@ -16,7 +16,7 @@
   --portrait-overlay-opacity: 0.5;
 
   /* ── Boutons — Glassmorphism ── */
-  --btn-radius: 100px;
+  --btn-radius: 25px;
 
   --btn-primary-bg: rgba(255, 255, 255, 0.1);
   --btn-primary-color: #fff;
