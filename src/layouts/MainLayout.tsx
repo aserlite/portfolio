@@ -1,13 +1,16 @@
+import { Suspense, lazy } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Navigation from '../components/Navigation';
 import { useTheme } from '../contexts/ThemeContext';
-import FluidBackground from '../themes/fluid/FluidBackground';
-import BlueprintBackground from '../themes/blueprint/BlueprintBackground';
-import AsciiBackground from '../themes/ascii/AsciiBackground';
-import LidarBackground from '../themes/lidar/LidarBackground';
-import HighwayBackground from '../themes/highway/HighwayBackground';
-import KineticBackground from '../themes/Kinetic/KineticBackground';
-import DitherBackground from '../themes/Dither/DitherBackground';
+
+// Backgrounds chargés à la demande : three.js / R3F / drei restent hors du chunk initial.
+const FluidBackground = lazy(() => import('../themes/fluid/FluidBackground'));
+const BlueprintBackground = lazy(() => import('../themes/blueprint/BlueprintBackground'));
+const AsciiBackground = lazy(() => import('../themes/ascii/AsciiBackground'));
+const LidarBackground = lazy(() => import('../themes/lidar/LidarBackground'));
+const HighwayBackground = lazy(() => import('../themes/highway/HighwayBackground'));
+const KineticBackground = lazy(() => import('../themes/Kinetic/KineticBackground'));
+const DitherBackground = lazy(() => import('../themes/Dither/DitherBackground'));
 
 export default function MainLayout() {
   const { theme } = useTheme();
@@ -20,13 +23,17 @@ export default function MainLayout() {
 
   return (
     <div className="app-container">
-      {theme === 'fluid' && <FluidBackground isDiscreet={isDiscreet} />}
-      {theme === 'blueprint' && <BlueprintBackground />}
-      {theme === 'ascii' && <AsciiBackground isDiscreet={isDiscreet} />}
-      {theme === 'lidar' && <LidarBackground />}
-      {theme === 'highway' && <HighwayBackground />}
-      {theme === 'kinetic' && <KineticBackground />}
-      {theme === 'dither' && <DitherBackground isDiscreet={isDiscreet} />}
+      {/* fallback null : les backgrounds sont en position fixed/absolute (z-index négatif),
+          aucun layout shift pendant le chargement du chunk */}
+      <Suspense fallback={null}>
+        {theme === 'fluid' && <FluidBackground isDiscreet={isDiscreet} />}
+        {theme === 'blueprint' && <BlueprintBackground />}
+        {theme === 'ascii' && <AsciiBackground isDiscreet={isDiscreet} />}
+        {theme === 'lidar' && <LidarBackground />}
+        {theme === 'highway' && <HighwayBackground />}
+        {theme === 'kinetic' && <KineticBackground />}
+        {theme === 'dither' && <DitherBackground isDiscreet={isDiscreet} />}
+      </Suspense>
       <Navigation />
       <main className="main-content">
         <Outlet />
@@ -34,4 +41,3 @@ export default function MainLayout() {
     </div>
   );
 }
-

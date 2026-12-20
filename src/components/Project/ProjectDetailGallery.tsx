@@ -25,6 +25,8 @@ export default function ProjectDetailGallery({ project, onImageClick }: Props) {
             src={getImageUrl(image)}
             alt={`${project.title} - Screenshot ${index + 1}`}
             className={styles.galleryImage}
+            loading="lazy"
+            decoding="async"
             onClick={() => onImageClick?.(getImageUrl(image))}
           />
         ))}

@@ -42,6 +42,8 @@ function ProjectRow({ project, index }: RowProps) {
             src={getImageUrl(project.coverImage)}
             alt={project.title}
             className={styles.img}
+            loading="lazy"
+            decoding="async"
           />
         </div>
       </div>

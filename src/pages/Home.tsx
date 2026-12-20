@@ -20,7 +20,13 @@ export default function Home() {
         <div className={styles.inner}>
 
           <div className={styles.portrait} aria-hidden="true">
-            <img src={getImageUrl('/images/acw.jpg')} alt="Arthur Cuvillon" className={styles.portraitImg} />
+            {/* Image hero = LCP : eager + fetchpriority high (pas de lazy) */}
+            <img
+              src={getImageUrl('/images/acw.jpg')}
+              alt="Arthur Cuvillon"
+              className={styles.portraitImg}
+              fetchPriority="high"
+            />
           </div>
 
           {/* Contenu texte */}

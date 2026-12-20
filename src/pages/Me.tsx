@@ -79,6 +79,8 @@ export default function Me() {
             src={getImageUrl(hoveredPassion.image)}
             alt={t(hoveredPassion.labelKey)}
             className={styles.floatingImage}
+            loading="lazy"
+            decoding="async"
           />
         )}
       </div>

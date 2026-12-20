@@ -43,6 +43,7 @@ export default function LatestProjects() {
                     alt={project.title}
                     className={styles.img}
                     loading="lazy"
+                    decoding="async"
                   />
                 </div>
 

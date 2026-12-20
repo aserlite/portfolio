@@ -10,10 +10,12 @@ interface Props {
 export default function ProjectDetailCover({ project, onClick }: Props) {
   return (
     <div className={styles.coverContainer} onClick={onClick}>
-      <img 
-        src={getImageUrl(project.coverImage)} 
-        alt={project.title} 
-        className={styles.coverImage} 
+      <img
+        src={getImageUrl(project.coverImage)}
+        alt={project.title}
+        className={styles.coverImage}
+        loading="lazy"
+        decoding="async"
       />
     </div>
   );
