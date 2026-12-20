@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, useMemo } from 'react';
 import { Canvas } from '@react-three/fiber';
 import * as THREE from 'three';
-import { useTheme } from '../../contexts/ThemeContext';
 import styles from './Lidar.module.css';
 
 const vertexShader = `
@@ -38,7 +37,7 @@ void main() {
 function PointCloud({ video }: { video: HTMLVideoElement }) {
   const shaderRef = useRef<THREE.ShaderMaterial>(null);
   const pointsRef = useRef<THREE.Points>(null);
-  
+
   const videoTexture = useMemo(() => {
     const texture = new THREE.VideoTexture(video);
     texture.minFilter = THREE.LinearFilter;
@@ -47,9 +46,12 @@ function PointCloud({ video }: { video: HTMLVideoElement }) {
     return texture;
   }, [video]);
 
-  const uniforms = useMemo(() => ({
-    uTexture: { value: videoTexture }
-  }), [videoTexture]);
+  const uniforms = useMemo(
+    () => ({
+      uTexture: { value: videoTexture },
+    }),
+    [videoTexture],
+  );
 
   const { planeWidth, planeHeight, widthSegments, heightSegments } = useMemo(() => {
     const aspect = (video.videoWidth || 16) / (video.videoHeight || 9);
@@ -58,7 +60,7 @@ function PointCloud({ video }: { video: HTMLVideoElement }) {
       planeWidth: baseHeight * aspect,
       planeHeight: baseHeight,
       widthSegments: Math.round(150 * aspect),
-      heightSegments: 150
+      heightSegments: 150,
     };
   }, [video]);
 
@@ -78,10 +80,17 @@ function PointCloud({ video }: { video: HTMLVideoElement }) {
   );
 }
 
+const FALLBACK_STYLE = {
+  position: 'fixed',
+  inset: 0,
+  zIndex: -1,
+  pointerEvents: 'none',
+  background: '#01050a',
+} as const;
+
 export default function LidarBackground() {
-  const { setTheme } = useTheme();
-  const [permissionGranted, setPermissionGranted] = useState(false);
   const [videoElement, setVideoElement] = useState<HTMLVideoElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
 
   useEffect(() => {
     let stream: MediaStream | null = null;
@@ -89,16 +98,16 @@ export default function LidarBackground() {
 
     async function initCamera() {
       try {
-        stream = await navigator.mediaDevices.getUserMedia({ 
-          video: { 
-            facingMode: 'user', 
-            width: { ideal: 640 }, 
-            height: { ideal: 480 } 
-          } 
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: {
+            facingMode: 'user',
+            width: { ideal: 640 },
+            height: { ideal: 480 },
+          },
         });
-        
+
         if (!mounted) {
-          stream.getTracks().forEach(track => track.stop());
+          stream.getTracks().forEach((track) => track.stop());
           return;
         }
 
@@ -108,13 +117,18 @@ export default function LidarBackground() {
         video.playsInline = true;
         video.muted = true;
         await video.play();
-        
+
+        videoRef.current = video;
         setVideoElement(video);
-        setPermissionGranted(true);
       } catch (err) {
+        // Caméra refusée ou indisponible : on RESTE sur le thème lidar avec un
+        // fond statique. Ne surtout pas rediriger vers un autre thème ici :
+        // setTheme('dither') cassait la boucle (lidar → dither forcé, kinetic
+        // inaccessible, et 'dither' persisté dans le localStorage).
         console.warn('Lidar theme: Webcam access denied or unavailable.', err);
-        if (mounted) {
-          setTheme('fluid');
+        if (stream) {
+          stream.getTracks().forEach((track) => track.stop());
+          stream = null;
         }
       }
     }
@@ -124,28 +138,30 @@ export default function LidarBackground() {
     return () => {
       mounted = false;
       if (stream) {
-        stream.getTracks().forEach(track => track.stop());
+        stream.getTracks().forEach((track) => track.stop());
       }
-      setVideoElement(prev => {
-        if (prev) {
-          prev.pause();
-          prev.srcObject = null;
-        }
-        return null;
-      });
+      if (videoRef.current) {
+        videoRef.current.pause();
+        videoRef.current.srcObject = null;
+        videoRef.current = null;
+      }
     };
-  }, [setTheme]);
+  }, []);
 
-  if (!permissionGranted || !videoElement) {
-    return null;
+  // Pas de caméra (refusée ou init en cours) : fond statique aux couleurs du
+  // thème, sans Canvas. Le thème reste actif et la boucle continue normalement.
+  if (!videoElement) {
+    return <div className={styles.forceBundle} style={FALLBACK_STYLE} />;
   }
 
   return (
-    <div className={styles.forceBundle} style={{ position: 'fixed', inset: 0, zIndex: -1, pointerEvents: 'none', background: '#01050a' }}>
+    <div className={styles.forceBundle} style={FALLBACK_STYLE}>
       <Canvas camera={{ position: [0, 0, 10], fov: 50 }}>
         <PointCloud video={videoElement} />
       </Canvas>
-      <div style={{ position: 'absolute', inset: 0, backgroundColor: 'rgba(1, 5, 10, 0.7)' }} />
+      <div
+        style={{ position: 'absolute', inset: 0, backgroundColor: 'rgba(1, 5, 10, 0.7)' }}
+      />
     </div>
   );
 }
