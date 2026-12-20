@@ -42,11 +42,11 @@
     "vite": "^8.0.12"
   },
   "lint-staged": {
-    "src/**/*.{ts,tsx}": [
+    "**/*.{ts,tsx}": [
       "eslint --fix",
       "prettier --write"
     ],
-    "src/**/*.{css,json,md}": [
+    "**/*.{js,css,json,md,yml,yaml}": [
       "prettier --write"
     ]
   }
