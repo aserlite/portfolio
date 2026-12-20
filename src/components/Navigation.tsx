@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../contexts/ThemeContext';
@@ -15,6 +15,7 @@ export default function Navigation() {
   const { t } = useTranslation();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const hamburgerRef = useRef<HTMLButtonElement>(null);
   const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
@@ -30,9 +31,24 @@ export default function Navigation() {
     };
   }, [isMobileOpen]);
 
+  // Escape ferme le menu mobile et rend le focus au hamburger.
+  useEffect(() => {
+    if (!isMobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsMobileOpen(false);
+        hamburgerRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isMobileOpen]);
+
   return (
     <>
-      <nav className={`${styles.nav}${isScrolled ? ` ${styles.navScrolled}` : ''}`}>
+      <nav
+        className={`${styles.nav}${isScrolled ? ` ${styles.navScrolled}` : ''}`}
+      >
         <div className={styles.inner}>
           <Link to="/" className={styles.logo}>
             AC<span className={styles.logoDot}>.</span>
@@ -57,6 +73,7 @@ export default function Navigation() {
           </div>
 
           <button
+            ref={hamburgerRef}
             className={`${styles.hamburger}${isMobileOpen ? ` ${styles.hamburgerOpen}` : ''}`}
             onClick={() => setIsMobileOpen((v) => !v)}
             aria-label={t('nav.menuToggle')}
@@ -71,7 +88,10 @@ export default function Navigation() {
 
       <div
         className={`${styles.mobile}${isMobileOpen ? ` ${styles.mobileVisible}` : ''}`}
-        aria-hidden={!isMobileOpen}
+        /* inert (React 19) : retiré du tab order ET de l'arbre a11y quand
+           fermé, tout en préservant les animations CSS d'ouverture/fermeture.
+           Remplace aria-hidden qui laissait les liens tabulables. */
+        inert={!isMobileOpen}
       >
         <div className={styles.mobileLinks}>
           {NAV_ITEMS.map((item, i) => (
