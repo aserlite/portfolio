@@ -1,73 +1,74 @@
-# React + TypeScript + Vite
+# Portfolio — Arthur Cuvillon
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portfolio personnel d'Arthur Cuvillon, développeur créatif en cursus ingénieur IMAC à ESIEE Paris. Application monopage React avec 8 thèmes visuels switchables, dont plusieurs backgrounds WebGL, et un contenu bilingue FR/EN.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **React 19** + **TypeScript** (mode `strict`) + **Vite**
+- **React Three Fiber** / **three.js** / GLSL pour les backgrounds animés
+- **React Router v7** (SPA déployée sur GitHub Pages)
+- **react-i18next** pour l'internationalisation FR/EN
+- **ESLint** (flat config) + **Prettier**, verrouillés par un hook pre-commit Husky + lint-staged
 
-## React Compiler
+## Thèmes
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Switchables via le bouton de la navbar (persistance `localStorage`). Chaque thème = un dossier dans `src/themes/` (background + variables CSS), chargé à la demande (`React.lazy`).
 
-## Expanding the ESLint configuration
+| Thème             | Description                                                                                                    |
+| ----------------- | -------------------------------------------------------------------------------------------------------------- |
+| `dither` (défaut) | Quad fullscreen R3F : fbm + ripple souris + dithering Bayer 4×4, titres en Handjet, filtre SVG sur le portrait |
+| `fluid`           | Shader GLSL animé plein écran (R3F)                                                                            |
+| `blueprint`       | Grille technique + icosaèdre WebGL réactif à la vitesse de la souris                                           |
+| `ascii`           | Rendu ASCII de la scène 3D via `AsciiRenderer` (drei)                                                          |
+| `minimal`         | Noir et blanc, aucun background animé                                                                          |
+| `highway`         | Scène 3D route + voitures avec comportement de trafic (R3F)                                                    |
+| `lidar`           | Nuage de points 3D généré depuis la **webcam** ; fond statique si la caméra est refusée                        |
+| `kinetic`         | Typographie cinétique en CSS pur (mots géants en contour qui défilent)                                         |
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Scripts
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+| Commande              | Rôle                                                                                                         |
+| --------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `npm run dev`         | Serveur de dev Vite                                                                                          |
+| `npm run build`       | `tsc -b` + build de production + génération du `404.html` (fallback SPA)                                     |
+| `npm run lint`        | ESLint sur tout le repo                                                                                      |
+| `npm run check:i18n`  | Vérifie les clés i18n (parité FR/EN, clés manquantes/orphelines) et la couverture EN des projets/expériences |
+| `npm run preview`     | Sert le build de production en local                                                                         |
+| `npm run add-project` | CLI interactif : ajoute un projet (FR + entrée EN à traduire) avec cover validée                             |
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Un hook `pre-commit` (Husky + lint-staged) lance ESLint --fix et Prettier sur les fichiers stagés ; un commit qui casse le lint est refusé.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Structure
+
+```
+src/
+├── components/   Composants UI purs (navbar, cartes projet, lightbox…)
+├── contexts/     ThemeContext (8 thèmes, persistance localStorage)
+├── hooks/        usePageMeta (title/metas par route), useMousePosition
+├── layouts/      MainLayout (backgrounds lazy + Suspense)
+├── locales/      fr/translation.json (source de vérité) + en/ (traductions)
+├── pages/        Home, Projects, ProjectDetail, Me, Contact, NotFound
+├── services/     i18n.ts (détection/persistance langue), projectService.ts
+├── themes/       Un dossier par thème (background + variables CSS)
+├── types/        Interfaces Project / Experience + typage des clés i18n
+└── utils/        assetUtils (URLs d'images avec base Vite)
+scripts/          add-project.js (CLI), check-i18n.ts
+public/           Images (WebP) et favicon
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Les données des projets et expériences vivent dans `src/assets/data/*.json` (FR) ; leurs traductions EN dans `src/locales/en/*.json`, fusionnées par `projectService` selon la langue active.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## i18n
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- **FR = langue source**, EN = traduction. Détection au premier chargement : `localStorage` → `navigator.language` → FR.
+- Textes UI : `src/locales/{fr,en}/translation.json`, consommés via `t('cle')` (clés typées).
+- Contenus (projets, expériences) : entrées EN indexées par id ; **toute entrée EN manquante retombe sur le FR** — `npm run check:i18n` échoue si une entrée manque, pour éviter les fallbacks silencieux.
+- Ne jamais traduire : noms propres, tags techniques, URLs, noms de fichiers.
+
+## Déploiement
+
+Push sur `main` → GitHub Actions (`.github/workflows/deploy.yml`) : `npm ci`, **lint**, **check:i18n**, build, puis déploiement sur **GitHub Pages**. Si le lint ou le check i18n échoue, le déploiement est bloqué. L'app est servie sous le chemin de base `/portfolio/`.
+
+## Guidelines de code
+
+Les règles du projet (fichiers < 150 lignes, zéro `any`, mode `strict`, CSS Modules, séparation UI/WebGL, pas de nouvelle dépendance sans accord) sont documentées dans `AI.md` à la racine — fichier local, volontairement gitignored.
