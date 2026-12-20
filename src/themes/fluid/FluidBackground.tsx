@@ -3,6 +3,8 @@ import { useRef, useMemo } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { fluidConfig } from './config';
 import FluidGrain from './FluidGrain';
+import StaticFrame from '../../components/StaticFrame';
+import { useShouldAnimate } from '../../hooks/useShouldAnimate';
 import './fluid.css';
 
 const vertexShader = `
@@ -48,7 +50,7 @@ function FluidShader() {
       uColor2: { value: new THREE.Color(fluidConfig.colors.color2) },
       uColorBg: { value: new THREE.Color(fluidConfig.colors.bg) },
     }),
-    [],
+    []
   );
 
   useFrame((state) => {
@@ -71,7 +73,16 @@ function FluidShader() {
   );
 }
 
-export default function FluidBackground({ isDiscreet = false }: { isDiscreet?: boolean }) {
+export default function FluidBackground({
+  isDiscreet = false,
+}: {
+  isDiscreet?: boolean;
+}) {
+  const animate = useShouldAnimate();
+  // Reduced-motion ou onglet caché : frame statique unique (uTime figé).
+  // Sinon comportement inchangé ('demand' en mode discret, 'always' sinon).
+  const frameloop = animate ? (isDiscreet ? 'demand' : 'always') : 'never';
+
   return (
     <>
       <FluidGrain />
@@ -88,11 +99,11 @@ export default function FluidBackground({ isDiscreet = false }: { isDiscreet?: b
           transition: 'opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1)',
         }}
       >
-        <Canvas frameloop={isDiscreet ? 'demand' : 'always'}>
+        <Canvas frameloop={frameloop}>
           <FluidShader />
+          {!animate && <StaticFrame />}
         </Canvas>
       </div>
     </>
   );
 }
-

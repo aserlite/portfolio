@@ -2,6 +2,8 @@ import { useRef, useEffect } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { useLocation } from 'react-router-dom';
 import * as THREE from 'three';
+import StaticFrame from '../../components/StaticFrame';
+import { useShouldAnimate } from '../../hooks/useShouldAnimate';
 import styles from './Blueprint.module.css';
 
 function BlueprintGeometry() {
@@ -17,7 +19,8 @@ function BlueprintGeometry() {
 
   useEffect(() => {
     if (geomRef.current) {
-      originalPositions.current = geomRef.current.attributes.position.array.slice() as Float32Array;
+      originalPositions.current =
+        geomRef.current.attributes.position.array.slice() as Float32Array;
     }
 
     let lastTime = performance.now();
@@ -49,15 +52,26 @@ function BlueprintGeometry() {
       meshRef.current.rotation.x += delta * 0.1;
       meshRef.current.rotation.y += delta * 0.15;
 
-      meshRef.current.rotation.x += (mouse.current.y * 0.2 - meshRef.current.rotation.x) * 0.02;
-      meshRef.current.rotation.y += (mouse.current.x * 0.2 - meshRef.current.rotation.y) * 0.02;
+      meshRef.current.rotation.x +=
+        (mouse.current.y * 0.2 - meshRef.current.rotation.x) * 0.02;
+      meshRef.current.rotation.y +=
+        (mouse.current.x * 0.2 - meshRef.current.rotation.y) * 0.02;
     }
 
-    intensityRef.current = THREE.MathUtils.lerp(intensityRef.current, mouseSpeed.current, 0.1);
+    intensityRef.current = THREE.MathUtils.lerp(
+      intensityRef.current,
+      mouseSpeed.current,
+      0.1
+    );
     mouseSpeed.current = THREE.MathUtils.lerp(mouseSpeed.current, 0, 0.05);
 
-    if (geomRef.current && originalPositions.current && intensityRef.current > 0.005) {
-      const positions = geomRef.current.attributes.position.array as Float32Array;
+    if (
+      geomRef.current &&
+      originalPositions.current &&
+      intensityRef.current > 0.005
+    ) {
+      const positions = geomRef.current.attributes.position
+        .array as Float32Array;
       const orig = originalPositions.current;
       const time = state.clock.getElapsedTime();
 
@@ -67,7 +81,10 @@ function BlueprintGeometry() {
         const z = orig[i + 2];
 
         const offset =
-          Math.sin(x * 5 + time * 5) * Math.cos(y * 5 + time * 4) * 0.4 * intensityRef.current;
+          Math.sin(x * 5 + time * 5) *
+          Math.cos(y * 5 + time * 4) *
+          0.4 *
+          intensityRef.current;
 
         const length = Math.sqrt(x * x + y * y + z * z);
         const nx = x / length;
@@ -80,7 +97,8 @@ function BlueprintGeometry() {
       }
       geomRef.current.attributes.position.needsUpdate = true;
     } else if (geomRef.current && originalPositions.current) {
-      const positions = geomRef.current.attributes.position.array as Float32Array;
+      const positions = geomRef.current.attributes.position
+        .array as Float32Array;
       const orig = originalPositions.current;
       let changed = false;
       for (let i = 0; i < positions.length; i++) {
@@ -96,18 +114,31 @@ function BlueprintGeometry() {
   return (
     <mesh ref={meshRef}>
       <icosahedronGeometry ref={geomRef} args={[2.5, 2]} />
-      <meshBasicMaterial color="#38bdf8" wireframe={true} transparent={true} opacity={0.25} />
+      <meshBasicMaterial
+        color="#38bdf8"
+        wireframe={true}
+        transparent={true}
+        opacity={0.25}
+      />
     </mesh>
   );
 }
 
 export default function BlueprintBackground() {
+  const animate = useShouldAnimate();
   const gridRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
   const isHome = location.pathname === '/';
   const isContact = location.pathname === '/contact';
 
   useEffect(() => {
+    // Parallax de grille FIGÉ sous reduced-motion (arbitrage utilisateur) :
+    // pas de listener scroll, position par défaut restaurée.
+    if (!animate) {
+      if (gridRef.current) gridRef.current.style.backgroundPosition = '';
+      return;
+    }
+
     const handleScroll = () => {
       if (gridRef.current) {
         const scrolled = window.scrollY;
@@ -117,7 +148,7 @@ export default function BlueprintBackground() {
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [animate]);
 
   return (
     <>
@@ -134,12 +165,15 @@ export default function BlueprintBackground() {
             pointerEvents: 'none',
           }}
         >
-          <Canvas camera={{ position: [0, 0, 5] }}>
+          <Canvas
+            camera={{ position: [0, 0, 5] }}
+            frameloop={animate ? 'always' : 'never'}
+          >
             <BlueprintGeometry />
+            {!animate && <StaticFrame />}
           </Canvas>
         </div>
       )}
     </>
   );
 }
-

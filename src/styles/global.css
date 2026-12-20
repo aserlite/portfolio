@@ -85,3 +85,19 @@ video {
 .theme-minimal {
   --focus-ring: #f0f0f0;
 }
+
+/* ── Reduced motion : coupe toutes les animations/transitions CSS ──
+   (entrées de page, survols, curseur TypingText, smooth scroll…).
+   Ne s'active QUE si l'OS demande la réduction de mouvement.
+   Les fonds WebGL sont gérés côté JS (frameloop, hooks dédiés). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

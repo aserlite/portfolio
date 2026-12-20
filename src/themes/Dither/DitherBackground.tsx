@@ -1,8 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree, advance } from '@react-three/fiber';
 import { ditherConfig } from './config';
 import { vertexShader, fragmentShader } from './ditherShader';
+import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
+import { usePageVisibility } from '../../hooks/usePageVisibility';
 import './dither.css';
 
 interface DitherQuadProps {
@@ -26,7 +28,7 @@ function DitherQuad({ staticFrame }: DitherQuadProps) {
       uMouseStrength: { value: 0 },
       uPalette: { value: ditherConfig.palette.map((c) => new THREE.Color(c)) },
     }),
-    [],
+    []
   );
 
   useEffect(() => {
@@ -49,12 +51,15 @@ function DitherQuad({ staticFrame }: DitherQuadProps) {
     const m = materialRef.current;
     if (!m) return;
 
-    m.uniforms.uTime.value = state.clock.getElapsedTime() * ditherConfig.animation.speed;
+    m.uniforms.uTime.value =
+      state.clock.getElapsedTime() * ditherConfig.animation.speed;
     m.uniforms.uResolution.value.set(size.width, size.height);
 
     // Ripple lissé (lerp) : aucun saut de position ni d'intensité
-    mouseSmooth.current.x += (mouseTarget.current.x - mouseSmooth.current.x) * 0.06;
-    mouseSmooth.current.y += (mouseTarget.current.y - mouseSmooth.current.y) * 0.06;
+    mouseSmooth.current.x +=
+      (mouseTarget.current.x - mouseSmooth.current.x) * 0.06;
+    mouseSmooth.current.y +=
+      (mouseTarget.current.y - mouseSmooth.current.y) * 0.06;
     strengthTarget.current = Math.max(0, strengthTarget.current - delta * 0.4);
     strength.current += (strengthTarget.current - strength.current) * 0.08;
 
@@ -75,25 +80,27 @@ function DitherQuad({ staticFrame }: DitherQuadProps) {
   );
 }
 
-export default function DitherBackground({ isDiscreet = false }: { isDiscreet?: boolean }) {
-  const [running, setRunning] = useState(true);
-  const staticFrame = useMemo(
-    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-    [],
-  );
+export default function DitherBackground({
+  isDiscreet = false,
+}: {
+  isDiscreet?: boolean;
+}) {
+  // Pattern maison généralisé via les hooks partagés (live) :
+  // reduced-motion → frame statique, onglet caché → frameloop stoppé.
+  const reduced = usePrefersReducedMotion();
+  const visible = usePageVisibility();
 
-  useEffect(() => {
-    const onVisibility = () => setRunning(!document.hidden);
-    document.addEventListener('visibilitychange', onVisibility);
-    return () => document.removeEventListener('visibilitychange', onVisibility);
-  }, []);
-
-  const frameloop = staticFrame || !running ? 'never' : 'always';
+  const frameloop = reduced || !visible ? 'never' : 'always';
 
   return (
     <>
       {/* Filtre SVG du portrait Home — monté uniquement quand le thème Dither est actif */}
-      <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
+      <svg
+        width="0"
+        height="0"
+        style={{ position: 'absolute' }}
+        aria-hidden="true"
+      >
         <defs>
           <filter id="dither-portrait" colorInterpolationFilters="sRGB">
             <feTurbulence
@@ -126,20 +133,20 @@ export default function DitherBackground({ isDiscreet = false }: { isDiscreet?: 
       </svg>
       <div
         style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        width: '100vw',
-        height: '100vh',
-        zIndex: -1,
-        pointerEvents: 'none',
-        opacity: isDiscreet ? 0.35 : 1,
-        transition: 'opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1)',
-      }}
-    >
-      <Canvas frameloop={frameloop} dpr={[1, ditherConfig.dprMax]}>
-        <DitherQuad staticFrame={staticFrame} />
-      </Canvas>
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          width: '100vw',
+          height: '100vh',
+          zIndex: -1,
+          pointerEvents: 'none',
+          opacity: isDiscreet ? 0.35 : 1,
+          transition: 'opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1)',
+        }}
+      >
+        <Canvas frameloop={frameloop} dpr={[1, ditherConfig.dprMax]}>
+          <DitherQuad staticFrame={reduced} />
+        </Canvas>
       </div>
     </>
   );

@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, useMemo } from 'react';
 import { Canvas } from '@react-three/fiber';
 import * as THREE from 'three';
+import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
+import { usePageVisibility } from '../../hooks/usePageVisibility';
 import styles from './Lidar.module.css';
 
 const vertexShader = `
@@ -50,23 +52,26 @@ function PointCloud({ video }: { video: HTMLVideoElement }) {
     () => ({
       uTexture: { value: videoTexture },
     }),
-    [videoTexture],
+    [videoTexture]
   );
 
-  const { planeWidth, planeHeight, widthSegments, heightSegments } = useMemo(() => {
-    const aspect = (video.videoWidth || 16) / (video.videoHeight || 9);
-    const baseHeight = 10;
-    return {
-      planeWidth: baseHeight * aspect,
-      planeHeight: baseHeight,
-      widthSegments: Math.round(150 * aspect),
-      heightSegments: 150,
-    };
-  }, [video]);
+  const { planeWidth, planeHeight, widthSegments, heightSegments } =
+    useMemo(() => {
+      const aspect = (video.videoWidth || 16) / (video.videoHeight || 9);
+      const baseHeight = 10;
+      return {
+        planeWidth: baseHeight * aspect,
+        planeHeight: baseHeight,
+        widthSegments: Math.round(150 * aspect),
+        heightSegments: 150,
+      };
+    }, [video]);
 
   return (
     <points ref={pointsRef} rotation={[0, Math.PI, 0]} scale={[1.2, 1.2, 1.2]}>
-      <planeGeometry args={[planeWidth, planeHeight, widthSegments, heightSegments]} />
+      <planeGeometry
+        args={[planeWidth, planeHeight, widthSegments, heightSegments]}
+      />
       <shaderMaterial
         ref={shaderRef}
         vertexShader={vertexShader}
@@ -89,10 +94,18 @@ const FALLBACK_STYLE = {
 } as const;
 
 export default function LidarBackground() {
-  const [videoElement, setVideoElement] = useState<HTMLVideoElement | null>(null);
+  const reduced = usePrefersReducedMotion();
+  const visible = usePageVisibility();
+  const [videoElement, setVideoElement] = useState<HTMLVideoElement | null>(
+    null
+  );
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
   useEffect(() => {
+    // Reduced-motion : on ne demande JAMAIS la caméra (prompt évité,
+    // vie privée respectée) — le fallback statique est rendu plus bas.
+    if (reduced) return;
+
     let stream: MediaStream | null = null;
     let mounted = true;
 
@@ -145,22 +158,42 @@ export default function LidarBackground() {
         videoRef.current.srcObject = null;
         videoRef.current = null;
       }
+      setVideoElement(null);
     };
-  }, []);
+  }, [reduced]);
 
-  // Pas de caméra (refusée ou init en cours) : fond statique aux couleurs du
-  // thème, sans Canvas. Le thème reste actif et la boucle continue normalement.
-  if (!videoElement) {
+  // Onglet caché : pause de la vidéo + frameloop stoppé (pattern Dither).
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (visible) {
+      video.play().catch(() => undefined);
+    } else {
+      video.pause();
+    }
+  }, [visible, videoElement]);
+
+  // Pas de caméra (refusée, init en cours ou reduced-motion) : fond statique
+  // aux couleurs du thème, sans Canvas. Le thème reste actif et la boucle
+  // des thèmes continue normalement.
+  if (!videoElement || reduced) {
     return <div className={styles.forceBundle} style={FALLBACK_STYLE} />;
   }
 
   return (
     <div className={styles.forceBundle} style={FALLBACK_STYLE}>
-      <Canvas camera={{ position: [0, 0, 10], fov: 50 }}>
+      <Canvas
+        camera={{ position: [0, 0, 10], fov: 50 }}
+        frameloop={visible ? 'always' : 'never'}
+      >
         <PointCloud video={videoElement} />
       </Canvas>
       <div
-        style={{ position: 'absolute', inset: 0, backgroundColor: 'rgba(1, 5, 10, 0.7)' }}
+        style={{
+          position: 'absolute',
+          inset: 0,
+          backgroundColor: 'rgba(1, 5, 10, 0.7)',
+        }}
       />
     </div>
   );
