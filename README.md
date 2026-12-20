@@ -1,6 +1,6 @@
 # Portfolio — Arthur Cuvillon
 
-Portfolio personnel d'Arthur Cuvillon, développeur créatif en cursus ingénieur IMAC à ESIEE Paris. Application monopage React avec 8 thèmes visuels switchables, dont plusieurs backgrounds WebGL, et un contenu bilingue FR/EN.
+Portfolio d'Arthur Cuvillon, application monopage React avec 8 thèmes visuels switchables, dont plusieurs backgrounds WebGL, et un contenu bilingue FR/EN.
 
 ## Stack
 
@@ -78,7 +78,3 @@ Push sur `main` → GitHub Actions (`.github/workflows/deploy.yml`) : `npm ci`, 
 ## Tests
 
 **Choix assumé : pas de tests automatisés.** Ce portfolio est une vitrine statique — il n'y a ni `vitest`/`jest`, ni script `test`, ni fichier `*.test.*`. La qualité est garantie par `tsc -b` (mode `strict`), ESLint, le hook pre-commit et `check:i18n` (parité FR/EN, couverture des contenus), tous bloquants en CI. Si le projet gagne en logique métier, des tests unitaires ciblés (`projectService`, `DescriptionFormatter`) pourront être ajoutés.
-
-## Guidelines de code
-
-Les règles du projet (fichiers < 150 lignes, zéro `any`, mode `strict`, CSS Modules, séparation UI/WebGL, pas de nouvelle dépendance sans accord) sont documentées dans `AI.md` à la racine — fichier local, volontairement gitignored.
