@@ -69,6 +69,12 @@ Les données des projets et expériences vivent dans `src/assets/data/*.json` (F
 
 Push sur `main` → GitHub Actions (`.github/workflows/deploy.yml`) : `npm ci`, **lint**, **check:i18n**, build, puis déploiement sur **GitHub Pages**. Si le lint ou le check i18n échoue, le déploiement est bloqué. L'app est servie sous le chemin de base `/portfolio/`.
 
+## SEO
+
+- **Metas dynamiques en JS** : `usePageMeta` met à jour title, description, `og:*` et `twitter:*` à chaque route, dans la langue active. `og:image` est propre à chaque page — et à la **cover du projet** sur `/project/:id` — en URL absolue de production (`src/utils/siteUrl.ts`). `og:url` suit la route, `og:locale` suit la langue (`fr_FR`/`en_US`).
+- **Choix assumé : pas de prerender statique.** C'est une SPA : les crawlers qui exécutent le JS (Google) voient les metas à jour ; les scrapers simples voient les metas statiques de `index.html` (URL absolues de production). Un prerender pourra être ajouté si le besoin se fait sentir.
+- **`sitemap.xml` + `robots.txt` générés au build** par `scripts/generate-sitemap.js` (à partir de `src/assets/data/projects.json`) : 4 pages statiques + une URL par projet, URLs absolues, `lastmod` = date du build. Les projets ajoutés via `npm run add-project` y apparaissent automatiquement au build suivant.
+
 ## Guidelines de code
 
 Les règles du projet (fichiers < 150 lignes, zéro `any`, mode `strict`, CSS Modules, séparation UI/WebGL, pas de nouvelle dépendance sans accord) sont documentées dans `AI.md` à la racine — fichier local, volontairement gitignored.

@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import i18n from '../services/i18n';
 import { getProjectById } from '../services/projectService';
 import { getImageUrl } from '../utils/assetUtils';
+import { absoluteUrl } from '../utils/siteUrl';
 import { usePageMeta } from '../hooks/usePageMeta';
 import ProjectDetailHeader from '../components/Project/ProjectDetailHeader';
 import ProjectDetailCover from '../components/Project/ProjectDetailCover';
@@ -20,7 +21,7 @@ export default function ProjectDetail() {
   const lang = i18n.language;
   const project = useMemo(
     () => (id ? getProjectById(id, lang) : undefined),
-    [id, lang],
+    [id, lang]
   );
 
   usePageMeta({
@@ -28,6 +29,8 @@ export default function ProjectDetail() {
     description: project
       ? project.description.slice(0, 160)
       : t('projectDetail.metaFallbackDescription'),
+    // og:image = cover du projet, en URL absolue de production.
+    image: project ? absoluteUrl(project.coverImage) : undefined,
   });
 
   useEffect(() => {
@@ -62,14 +65,18 @@ export default function ProjectDetail() {
       <div className="error-container">
         <h1>{t('projectDetail.notFoundTitle')}</h1>
         <p>{t('projectDetail.notFoundMessage', { id })}</p>
-        <Link to="/projects" className={styles.backLink}>{t('projectDetail.back')}</Link>
+        <Link to="/projects" className={styles.backLink}>
+          {t('projectDetail.back')}
+        </Link>
       </div>
     );
   }
 
   return (
     <article className={styles.section}>
-      <Link to="/projects" className={styles.backLink}>{t('projectDetail.back')}</Link>
+      <Link to="/projects" className={styles.backLink}>
+        {t('projectDetail.back')}
+      </Link>
 
       <ProjectDetailHeader project={project} />
       <ProjectDetailCover
@@ -82,30 +89,34 @@ export default function ProjectDetail() {
         onImageClick={(url) => setActiveImage(url)}
       />
 
-      {activeImage && createPortal(
-        <div
-          className={styles.modalOverlay}
-          onClick={() => setActiveImage(null)}
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
-            <img
-              src={activeImage}
-              alt={t('projectDetail.zoomAlt')}
-              className={styles.modalImage}
-            />
-            <button
-              className={styles.modalClose}
-              onClick={() => setActiveImage(null)}
-              aria-label={t('projectDetail.closeModal')}
+      {activeImage &&
+        createPortal(
+          <div
+            className={styles.modalOverlay}
+            onClick={() => setActiveImage(null)}
+            role="dialog"
+            aria-modal="true"
+          >
+            <div
+              className={styles.modalContent}
+              onClick={(e) => e.stopPropagation()}
             >
-              &times;
-            </button>
-          </div>
-        </div>,
-        document.body
-      )}
+              <img
+                src={activeImage}
+                alt={t('projectDetail.zoomAlt')}
+                className={styles.modalImage}
+              />
+              <button
+                className={styles.modalClose}
+                onClick={() => setActiveImage(null)}
+                aria-label={t('projectDetail.closeModal')}
+              >
+                &times;
+              </button>
+            </div>
+          </div>,
+          document.body
+        )}
     </article>
   );
 }

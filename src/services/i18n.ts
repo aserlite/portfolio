@@ -32,11 +32,20 @@ i18n.use(initReactI18next).init({
   returnNull: false,
 });
 
+function syncHtmlLang(lng: string): void {
+  document.documentElement.lang = lng;
+  // og:locale suit la langue active (fr_FR / en_US).
+  const locale = lng.startsWith('en') ? 'en_US' : 'fr_FR';
+  document
+    .querySelector('meta[property="og:locale"]')
+    ?.setAttribute('content', locale);
+}
+
 i18n.on('languageChanged', (lng) => {
   localStorage.setItem(STORAGE_KEY, lng);
-  document.documentElement.lang = lng;
+  syncHtmlLang(lng);
 });
 
-document.documentElement.lang = i18n.language;
+syncHtmlLang(i18n.language);
 
 export default i18n;
