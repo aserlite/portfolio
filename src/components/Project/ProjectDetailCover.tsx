@@ -5,7 +5,8 @@ import styles from '../../styles/pages/ProjectDetail.module.css';
 
 interface Props {
   project: Project;
-  onClick?: () => void;
+  /** Reçoit le bouton déclencheur (pour restituer le focus à la fermeture). */
+  onClick?: (trigger: HTMLElement) => void;
 }
 
 export default function ProjectDetailCover({ project, onClick }: Props) {
@@ -17,7 +18,7 @@ export default function ProjectDetailCover({ project, onClick }: Props) {
       <button
         type="button"
         className={styles.coverButton}
-        onClick={onClick}
+        onClick={(e) => onClick?.(e.currentTarget)}
         aria-label={t('projectDetail.coverZoom', { title: project.title })}
       >
         {/* Image LCP de la page projet : eager + fetchpriority high (pas de lazy) */}

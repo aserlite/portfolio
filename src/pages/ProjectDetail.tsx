@@ -1,6 +1,5 @@
 import { useParams, Link } from 'react-router-dom';
-import { useState, useEffect, useMemo } from 'react';
-import { createPortal } from 'react-dom';
+import { useState, useMemo, useRef, type RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
 import i18n from '../services/i18n';
 import { getProjectById } from '../services/projectService';
@@ -11,12 +10,21 @@ import ProjectDetailHeader from '../components/Project/ProjectDetailHeader';
 import ProjectDetailCover from '../components/Project/ProjectDetailCover';
 import ProjectDetailContent from '../components/Project/ProjectDetailContent';
 import ProjectDetailGallery from '../components/Project/ProjectDetailGallery';
+import Lightbox, { type LightboxImage } from '../components/Project/Lightbox';
 import styles from '../styles/pages/ProjectDetail.module.css';
+
+// Hors composant : mémorise le déclencheur de la lightbox pour restituer
+// le focus à sa fermeture (les règles de pureté du render ne s'appliquent
+// pas au code module).
+function rememberTrigger(ref: RefObject<HTMLElement | null>, el: HTMLElement) {
+  ref.current = el;
+}
 
 export default function ProjectDetail() {
   const { t } = useTranslation();
   const { id } = useParams<{ id: string }>();
-  const [activeImage, setActiveImage] = useState<string | null>(null);
+  const [activeImage, setActiveImage] = useState<LightboxImage | null>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
 
   const lang = i18n.language;
   const project = useMemo(
@@ -32,31 +40,6 @@ export default function ProjectDetail() {
     // og:image = cover du projet, en URL absolue de production.
     image: project ? absoluteUrl(project.coverImage) : undefined,
   });
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setActiveImage(null);
-      }
-    };
-    if (activeImage) {
-      window.addEventListener('keydown', handleKeyDown);
-    }
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [activeImage]);
-
-  useEffect(() => {
-    if (activeImage) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [activeImage]);
 
   if (!id) return null;
 
@@ -81,42 +64,30 @@ export default function ProjectDetail() {
       <ProjectDetailHeader project={project} />
       <ProjectDetailCover
         project={project}
-        onClick={() => setActiveImage(getImageUrl(project.coverImage))}
+        onClick={(trigger) => {
+          rememberTrigger(triggerRef, trigger);
+          setActiveImage({
+            src: getImageUrl(project.coverImage),
+            alt: project.title,
+          });
+        }}
       />
       <ProjectDetailContent project={project} />
       <ProjectDetailGallery
         project={project}
-        onImageClick={(url) => setActiveImage(url)}
+        onImageClick={(trigger, src, alt) => {
+          rememberTrigger(triggerRef, trigger);
+          setActiveImage({ src, alt });
+        }}
       />
 
-      {activeImage &&
-        createPortal(
-          <div
-            className={styles.modalOverlay}
-            onClick={() => setActiveImage(null)}
-            role="dialog"
-            aria-modal="true"
-          >
-            <div
-              className={styles.modalContent}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <img
-                src={activeImage}
-                alt={t('projectDetail.zoomAlt')}
-                className={styles.modalImage}
-              />
-              <button
-                className={styles.modalClose}
-                onClick={() => setActiveImage(null)}
-                aria-label={t('projectDetail.closeModal')}
-              >
-                &times;
-              </button>
-            </div>
-          </div>,
-          document.body
-        )}
+      {activeImage && (
+        <Lightbox
+          image={activeImage}
+          onClose={() => setActiveImage(null)}
+          triggerRef={triggerRef}
+        />
+      )}
     </article>
   );
 }

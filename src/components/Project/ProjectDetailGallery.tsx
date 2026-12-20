@@ -5,7 +5,8 @@ import styles from '../../styles/pages/ProjectDetail.module.css';
 
 interface Props {
   project: Project;
-  onImageClick?: (url: string) => void;
+  /** Reçoit le bouton déclencheur, l'URL et l'alt (pour la lightbox). */
+  onImageClick?: (trigger: HTMLElement, src: string, alt: string) => void;
 }
 
 export default function ProjectDetailGallery({ project, onImageClick }: Props) {
@@ -30,7 +31,9 @@ export default function ProjectDetailGallery({ project, onImageClick }: Props) {
               key={index}
               type="button"
               className={styles.galleryButton}
-              onClick={() => onImageClick?.(getImageUrl(image))}
+              onClick={(e) =>
+                onImageClick?.(e.currentTarget, getImageUrl(image), alt)
+              }
               aria-label={t('projectDetail.galleryZoom', {
                 title: project.title,
                 index: index + 1,

@@ -45,7 +45,6 @@
     "coverZoom": "Enlarge the cover of {{title}}",
     "galleryZoom": "Enlarge image {{index}} of {{title}}",
     "galleryAlt": "{{title}} — image {{index}}",
-    "zoomAlt": "Zoom",
     "closeModal": "Close",
     "metaFallbackTitle": "Project",
     "metaFallbackDescription": "Project details."
