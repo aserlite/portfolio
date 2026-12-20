@@ -10,11 +10,12 @@ interface Props {
 export default function ProjectDetailCover({ project, onClick }: Props) {
   return (
     <div className={styles.coverContainer} onClick={onClick}>
+      {/* Image LCP de la page projet : eager + fetchpriority high (pas de lazy) */}
       <img
         src={getImageUrl(project.coverImage)}
         alt={project.title}
         className={styles.coverImage}
-        loading="lazy"
+        fetchPriority="high"
         decoding="async"
       />
     </div>
