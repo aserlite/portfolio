@@ -141,7 +141,7 @@ checkContent(
   'expériences',
   'src/assets/data/experiences.json',
   'src/locales/en/experiences.json',
-  ['id', 'year', 'date', 'category', 'title', 'description']
+  ['id', 'date', 'category', 'title', 'description']
 );
 
 if (errors === 0) {

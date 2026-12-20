@@ -1,31 +1,13 @@
 [
   {
     "id": "13",
-    "year": "2026",
     "date": "2026",
     "category": "Expérience",
     "title": "ISPGAYA",
     "description": "Stage de 3 mois au sein de l'équipe de communication de l'Institut Supérieur Polytechnique de Gaia (Portugal). Missions de communication institutionnelle, création de contenus visuels et développement web."
   },
   {
-    "id": "1",
-    "year": "2016",
-    "date": "2016",
-    "category": "Expérience",
-    "title": "Somfy",
-    "description": "Stage de 3ème au sein du groupe Somfy, spécialiste mondial de l'automatisation des ouvertures et fermetures de bâtiments. Découverte du monde de l'entreprise et des systèmes domotiques."
-  },
-  {
-    "id": "2",
-    "year": "2017",
-    "date": "2017",
-    "category": "Expérience",
-    "title": "Sopra Steria",
-    "description": "Stage de 2nde au sein du groupe Sopra Steria, leader européen de la transformation numérique. Immersion dans un environnement de conseil et de services informatiques à grande échelle."
-  },
-  {
     "id": "3",
-    "year": "2020",
     "date": "2017 — 2020",
     "category": "Diplôme",
     "title": "Bac S — Sciences de l'Ingénieur",
@@ -33,7 +15,6 @@
   },
   {
     "id": "4",
-    "year": "2021",
     "date": "2020 — 2021",
     "category": "Diplôme",
     "title": "IG2I — Centrale Lille",
@@ -41,7 +22,6 @@
   },
   {
     "id": "5",
-    "year": "2024",
     "date": "2021 — 2024",
     "category": "Diplôme",
     "title": "BUT MMI — Spé Web",
@@ -49,7 +29,6 @@
   },
   {
     "id": "6",
-    "year": "2023",
     "date": "2023",
     "category": "Expérience",
     "title": "Amphibee",
@@ -57,7 +36,6 @@
   },
   {
     "id": "50",
-    "year": "2023",
     "date": "2023",
     "category": "Diplôme",
     "title": "Erasmus — ISPGAYA, Portugal",
@@ -65,7 +43,6 @@
   },
   {
     "id": "7",
-    "year": "2024",
     "date": "2023 — 2024",
     "category": "Expérience",
     "title": "Amphibee — Alternance",
@@ -73,7 +50,6 @@
   },
   {
     "id": "8",
-    "year": "2027",
     "date": "2024 — 2027",
     "category": "Diplôme",
     "title": "Diplôme d'Ingénieur — IMAC, ESIEE Paris",
@@ -81,7 +57,6 @@
   },
   {
     "id": "9",
-    "year": "2026",
     "date": "2025 — 2026",
     "category": "Associatif",
     "title": "Groupe des Ingénieurs Créatifs",
@@ -89,7 +64,6 @@
   },
   {
     "id": "10",
-    "year": "2026",
     "date": "2025 — 2026",
     "category": "Associatif",
     "title": "Club DJ — La Sono ESIEE",
@@ -97,7 +71,6 @@
   },
   {
     "id": "11",
-    "year": "2026",
     "date": "2025 — 2026",
     "category": "Associatif",
     "title": "Bureau des Sports",
@@ -105,7 +78,6 @@
   },
   {
     "id": "12",
-    "year": "2026",
     "date": "2025 — 2026",
     "category": "Associatif",
     "title": "BDE Mystik",
@@ -113,7 +85,6 @@
   },
   {
     "id": "14",
-    "year": "2027",
     "date": "2026 — 2027",
     "category": "Associatif",
     "title": "BDE Azur",
@@ -121,7 +92,6 @@
   },
   {
     "id": "15",
-    "year": "2027",
     "date": "2026 — 2027",
     "category": "Associatif",
     "title": "Club DJ — La Sono ESIEE",
