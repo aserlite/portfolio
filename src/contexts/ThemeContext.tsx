@@ -1,7 +1,22 @@
 /* eslint-disable react-refresh/only-export-components */
-import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
+import {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  type ReactNode,
+} from 'react';
 
-export const THEMES = ['dither', 'fluid', 'blueprint', 'ascii', 'minimal', 'highway', 'lidar', 'kinetic'] as const;
+export const THEMES = [
+  'dither',
+  'fluid',
+  'blueprint',
+  'ascii',
+  'minimal',
+  'highway',
+  'lidar',
+  'kinetic',
+] as const;
 export type Theme = (typeof THEMES)[number];
 
 interface ThemeContextType {
@@ -21,8 +36,20 @@ const THEME_FONTS: Partial<Record<Theme, string[]>> = {
     'https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap',
     'https://fonts.googleapis.com/css2?family=VT323&display=swap',
   ],
+  blueprint: [
+    // URL reprise à l'identique de l'ancien @import de Blueprint.module.css
+    'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap',
+  ],
   dither: [
     'https://fonts.googleapis.com/css2?family=Handjet:wght,ELSH@100..900,2&display=swap',
+  ],
+  highway: [
+    // URL reprise à l'identique de l'ancien @import de Highway.module.css
+    'https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Rajdhani:wght@500;600;700;800&display=swap',
+  ],
+  lidar: [
+    // URL reprise à l'identique de l'ancien @import de Lidar.module.css
+    'https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap',
   ],
 };
 
