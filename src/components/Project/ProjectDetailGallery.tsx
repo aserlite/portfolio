@@ -19,17 +19,33 @@ export default function ProjectDetailGallery({ project, onImageClick }: Props) {
     <section className={styles.gallerySection}>
       <h2 className={styles.galleryTitle}>{t('projectDetail.gallery')}</h2>
       <div className={styles.gallery}>
-        {project.gallery.map((image, index) => (
-          <img
-            key={index}
-            src={getImageUrl(image)}
-            alt={`${project.title} - Screenshot ${index + 1}`}
-            className={styles.galleryImage}
-            loading="lazy"
-            decoding="async"
-            onClick={() => onImageClick?.(getImageUrl(image))}
-          />
-        ))}
+        {project.gallery.map((image, index) => {
+          const alt = t('projectDetail.galleryAlt', {
+            title: project.title,
+            index: index + 1,
+          });
+          return (
+            // Vrai bouton par image : ouvrable au clavier, aria-label traduit.
+            <button
+              key={index}
+              type="button"
+              className={styles.galleryButton}
+              onClick={() => onImageClick?.(getImageUrl(image))}
+              aria-label={t('projectDetail.galleryZoom', {
+                title: project.title,
+                index: index + 1,
+              })}
+            >
+              <img
+                src={getImageUrl(image)}
+                alt={alt}
+                className={styles.galleryImage}
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+          );
+        })}
       </div>
     </section>
   );

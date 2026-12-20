@@ -49,11 +49,13 @@
   border-top: 1px solid rgba(240, 240, 240, 0.08);
 }
 
-.passion:hover {
+.passion:hover,
+.passion:focus-visible {
   border-bottom-color: rgba(240, 240, 240, 0.35);
 }
 
-.passion:first-child:hover {
+.passion:first-child:hover,
+.passion:first-child:focus-visible {
   border-top-color: rgba(240, 240, 240, 0.35);
 }
 
@@ -63,10 +65,13 @@
   letter-spacing: -0.04em;
   color: rgba(240, 240, 240, 0.55);
   display: inline-block;
-  transition: color 0.3s ease, transform 0.3s ease;
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
 }
 
-.passion:hover .label {
+.passion:hover .label,
+.passion:focus-visible .label {
   color: #f0f0f0;
   transform: translateX(0.5rem);
 }
@@ -119,7 +124,9 @@
   text-decoration: underline;
   text-underline-offset: 4px;
   text-decoration-color: rgba(240, 240, 240, 0.3);
-  transition: text-decoration-color 0.2s ease, color 0.2s ease;
+  transition:
+    text-decoration-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .outroLink:hover {
@@ -128,16 +135,32 @@
 
 /* ── Animations ── */
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes fadeInLeft {
-  from { opacity: 0; transform: translateX(-30px); }
-  to   { opacity: 1; transform: translateX(0); }
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
